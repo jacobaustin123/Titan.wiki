@@ -1,6 +1,3 @@
-# Loch
-A CUDA-based physics simulation sandbox written in C++ which uses springs and masses to simulate flexible robots and other mechanical objects. 
-
 ## To compile and run
 
 The project currently has two branches, the master branch (CPU based) and the CUDA branch (GPU based). While both branches have graphics-free executables, they currently still depend on graphics packages, namely glfw3, glm, and GLEW. On Mac OS and Linux, dependencies should be handled using homebrew and apt-get respectively. For Mac OS, run

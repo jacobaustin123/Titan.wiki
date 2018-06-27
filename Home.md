@@ -1,3 +1,4 @@
+#PLoch (Temporary name)
 Loch is a comprehensive C++ library for GPU-accelerated physics simulation of mass-springs systems. Loch allows users to:
 
 * Design and run GPU-accelerated point mass-spring physics simulations 

@@ -1,12 +1,12 @@
 
 
 * [**Home**](https://github.com/ja3067/Loch/wiki)
-* [**Quickstart**] 
+* **Quickstart** 
     * [**Requirements**](https://github.com/ja3067/Loch/wiki/Supported-Environments)
     * [**Set Up**](https://github.com/ja3067/Loch/wiki/Set-Up)
-* [**Getting Started**]
+* **Getting Started**
     * [**Basic Concepts**](https://github.com/ja3067/Loch/wiki/Getting-Started)
-    * [**Data Structures**]
+    * **Data Structures**
         * [**Mass**](https://github.com/ja3067/Loch/wiki/Mass)
         * [**Spring**](https://github.com/ja3067/Loch/wiki/Spring) 
 * Tutorials 

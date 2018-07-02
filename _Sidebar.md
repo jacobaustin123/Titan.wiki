@@ -1,4 +1,4 @@
-** Wiki**
+**PLoch**
 
 * [Home](https://github.com/ja3067/Loch/wiki)
 * [Requirements](https://github.com/ja3067/Loch/wiki/Supported-Environments)

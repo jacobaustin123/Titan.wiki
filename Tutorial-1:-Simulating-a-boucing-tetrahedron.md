@@ -1,3 +1,13 @@
+##Learning Goals 
+* Add PLoch to a project 
+
+* Create masses and set up properties 
+* Create springs
+ and set up properties 
+* Create a plane contact (ground plane)
+* Set up a simulation runtime 
+* Run a simulation 
+ 
 ## Procedure 
 
 1. Start a c++ project

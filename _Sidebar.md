@@ -5,4 +5,5 @@
 * [Set Up](https://github.com/ja3067/Loch/wiki/Set-Up)
 * [Getting Started](https://github.com/ja3067/Loch/wiki/Getting-Started)
 
-* [Examples](https://github.com/ja3067/Loch/wiki/Examples)
+**Tutorials**
+* [Tutorial 1: Simulating a bouncing tetrahedron](https://github.com/ja3067/Loch/wiki/Examples)

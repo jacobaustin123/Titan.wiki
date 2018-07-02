@@ -10,7 +10,7 @@
         * [**Mass**](https://github.com/ja3067/Loch/wiki/Mass)
         * [**Spring**](https://github.com/ja3067/Loch/wiki/Spring) 
     * **CPU - GPU Architecture**
-        *[**CPU**]() 
-        *[**GPU**]()
+        *[**CPU**](https://github.com/ja3067/Loch/wiki/CPU) 
+        *[**GPU**](https://github.com/ja3067/Loch/wiki/GPU)
 * **Tutorials** 
     * [**Tutorial 1: Simulating a bouncing tetrahedron**](https://github.com/ja3067/Loch/wiki/Examples)

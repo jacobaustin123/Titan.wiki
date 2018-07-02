@@ -9,5 +9,5 @@
     * **Data Structures**
         * [**Mass**](https://github.com/ja3067/Loch/wiki/Mass)
         * [**Spring**](https://github.com/ja3067/Loch/wiki/Spring) 
-* Tutorials 
+* **Tutorials** 
     * [**Tutorial 1: Simulating a bouncing tetrahedron**](https://github.com/ja3067/Loch/wiki/Examples)

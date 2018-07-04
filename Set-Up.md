@@ -1,8 +1,10 @@
 ## To compile and run
 
-The project currently has two branches, the master branch (CPU based) and the CUDA branch (GPU based). While both branches have graphics-free executables, they currently still depend on graphics packages, namely glfw3, glm, and GLEW. On Mac OS and Linux, dependencies should be handled using homebrew and apt-get respectively. For Mac OS, run
+The project currently has two branches, the master branch (CPU based) and the CUDA branch (GPU based). While both branches have graphics-free executables, they currently still depend on graphics packages. All branches use the glm and GLEW libraries to interface with OpenGL. On Mac OS, some graphics tasks are handled by the SDL2 library, while both Linux and Windows use glfw3. 
 
-```$ brew install glm glfw3 GLEW```
+On Mac OS and Linux, dependencies should be handled using homebrew and apt-get respectively. For Mac OS, run
+
+```$ brew install glm sdl2 GLEW```
 
 and for Linux run
 
@@ -17,8 +19,7 @@ PS> git clone https://github.com/Microsoft/vcpkg.git
 PS> cd vcpkg
 PS> .\bootstrap-vckpg.bat
 PS> .\vcpkg integrate install # Keep the output showing `CMAKE_TOOLCHAIN_FILE` variable
-PS> .\vcpkg integrate powershell # You may need to 
-PS> Set-ExecutionPolicy Unrestricted -Scope CurrentUser # May need to run this to allow the vcpkg powershell integration to work
+PS> .\vcpkg integrate powershell
 ```
 
 Then to install the dependencies run

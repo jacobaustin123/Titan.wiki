@@ -31,11 +31,11 @@
 
 * Note: If the installation fails, try again this time clicking the advanced installation tab and unchecking Visual Studio Integration. This is a known CUDA big caused by incompatibilities with some visual studio versions that may be installed in your machine.
 
-### Downloading and installing git 
+### Downloading and installing Git 
 * Download Git at the provided [link](https://git-scm.com/downloads).
 * Follow the quick installation procedure.   
 
-### Downloading setting up vcpkg 
+### Downloading and setting up vcpkg 
 
 * Go to the provided [link](https://github.com/Microsoft/vcpkg).
 * Clone the vcpkg repository into your device by using git. In order to do this, open Microsoft PowerShell and type the following commands. 

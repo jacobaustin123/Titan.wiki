@@ -82,7 +82,7 @@ This will downaload and install all the necessary dependecies into the vcpkg ins
 git clone https://github.com/ja3067/Loch.git
 ```
 
-* Create user program (main.cpp, user headers etc...) within Ploch repository.
+* Create user program (main.cpp, user headers etc...) within the Loch root.
 
 ### Clion (recommended IDE) 
 

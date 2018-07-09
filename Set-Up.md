@@ -15,7 +15,7 @@
 * Dowload and install dependencies using vcpkg
 * Set up Ploch 
  
-## # Step-by-Step installation process
+## Step-by-Step installation process
 
 ### Download and install Microsoft Visual Studio 2015 
 * Download Microsoft Visaul Studio 2015 from the provided [link](https://msdn.microsoft.com/en-us/library/e2h7fzkw.aspx). Note: do not donload MVS 2017, there are several incompatibilities with CUDA and only MVS 2015 is guaranteed to work. You may need a Microsoft Developer tool to download MVS 2015. 

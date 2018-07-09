@@ -11,9 +11,9 @@ Once one or more masses have been created and the simulation environment has bee
 ### **Springs** 
 Springs connect pairs of masses together and apply Hooke forces. 
 
-### **Lattices** 
-Masses connected by springs may belong to continuous groups of connected elements, or “lattices”. Modifications applied to lattices affect all masses and springs belonging to it, enabling intuitive control of complex simulations. Users may create a lattice by first initializing the lattice object and then associating associating masses and springs to it.
- 
+### **Containers** 
+Masses connected by springs may belong to continuous groups of connected elements, or "containers". Modifications applied to a container affect all masses and springs belonging to it, enabling intuitive control of complex simulations. Users may create a container by first initializing the lattice object and then associating masses and springs to it.
+
 ### **Forces** 
 
 Forces in Ploch are defined by 3D vectors and affect masses during the simulation. Forces can be a result of several interactions:

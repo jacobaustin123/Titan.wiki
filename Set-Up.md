@@ -1,0 +1,100 @@
+#Step by Step installation process
+
+## Software Requirements 
+
+* [Microsoft Visaul Studio 2015](https://msdn.microsoft.com/en-us/library/e2h7fzkw.aspx)
+* [Nvidia CUDA Toolkit](https://developer.nvidia.com/cuda-downloads)  
+* [Git](https://git-scm.com/downloads)
+* [vcpkg](https://github.com/Microsoft/vcpkg)
+
+
+## Overview
+
+* Download and install Microsoft Visaul Studio 2015
+* Download and install Nvidia's CUDA Tookit
+* Download and install git  
+* Download and set up vcpkg using git 
+* Dowload and install dependencies using vcpkg
+* Set up Ploch 
+ 
+## Guide 
+
+### Download and install Microsoft Visual Studio 2015 
+* Download Microsoft Visaul Studio 2015 from the provided [link](https://msdn.microsoft.com/en-us/library/e2h7fzkw.aspx). Note: do not donload MVS 2017, there are several incompatibilities with CUDA and only MVS 2015 is guaranteed to work. You may need a Microsoft Developer tool to download MVS 2015. 
+
+* Install MVS 2015 by following the installer instructions. 
+
+* Note: MVS 2015 is only downloaded for use of its MVS v140.0 compiller with CUDA. Its use as an IDE is not required.   
+
+### Downloading and installing CUDA 
+* Download Nvidia CUDA Toolkit from the provided [link](https://developer.nvidia.com/cuda-downloads).
+
+* Follow quick installation procedure.
+
+* Note: If the installation fails, try again this time clicking the advanced installation tab and unchecking Visual Studio Integration. This is a known CUDA big caused by incompatibilities with some visual studio versions that may be installed in your machine.
+
+### Downloading and installing git 
+* Download Git at the provided [link](https://git-scm.com/downloads).
+* Follow the quick installation procedure.   
+
+### Downloading setting up vcpkg 
+
+* Go to the provided [link](https://github.com/Microsoft/vcpkg).
+* Clone the vcpkg repository into your device by using git. In order to do this, open Microsoft PowerShell and type the following commands. 
+
+``` 
+PS >cd C:/
+PS >git clone https://github.com/Microsoft/vcpkg.git
+```
+This set of commands will create a folder named vcpkg in your C directory and download vcpkg to it. 
+
+* Next, to set up vcpkg type the following commands:
+
+```
+PS> cd .vcpkg
+PS> .\bootstrap-vcpkg.bat
+```
+
+* Uppon completion of the process set up user-wide integration by running (note: requires admin on first use):
+
+``` info-string  
+PS> .\vcpkg integrate install
+```
+
+* Reset PowerSehll. 
+Done, vcpkg is installed and ready to isntall dependencies for you.
+
+### Dowloading and installing dependencies
+
+* From the vcpkg directory run:
+
+```
+PS> ./vcpkg --triplet x64-windows install glfw3 GLEW glm
+```
+
+This will downaload and install all the necessary dependecies into the vcpkg install folder.
+
+### Downloading and setting up Ploch 
+
+***Temporary (process will be more user friendly once packaging is completed) 
+
+* Use git to clone the PLoch repository:
+
+```
+git clone https://github.com/ja3067/Loch.git
+```
+
+* Create user program (main.cpp, user headers etc...) within Ploch repository.
+
+### Clion (recommended IDE) 
+
+To build and run with CLion, several settings changes need to be made. 
+
+* First, in Settings/Build, Execution, Deployment/CMake, make sure CMake Options is set to "-DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake" (no quotes). Note: If you have vcpkg installed in a directory other than the one recommended in this guide make the DCMAKE_TOOLCHAIN address reflects this.
+
+* Make sure the compiler in Settings/Build, Execution, Deployment/Toolchains is set to Visual Studio 2015 or 2017 (14.0).
+
+* Edit the configuration in Run/Edit Configurations by setting the working directory to the [Loch root]/src. Note that there is a bug in CLion with CUDA support that causes it to run the wrong executable - if CLion is unable to run the executable, manually run the graphics or nographics executables in .../Loch/cmake-build-debug. 
+
+* If the program is unable to find the shaders, manually copy the Loch/src/shaders directory to cmake-build-debug.
+

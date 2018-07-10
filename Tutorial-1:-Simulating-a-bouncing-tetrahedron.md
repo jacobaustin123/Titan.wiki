@@ -8,8 +8,6 @@
 * Set up a simulation runtime 
 * Run a simulation 
  
-# Tutorial 1: Simulating a bouncing tetrahedron
-
 ## Step-by-step procedure 
 The user should start by creating a main.cpp file for our code. This file will include the main user code and call Loch to start set up and begin the simulation.
 

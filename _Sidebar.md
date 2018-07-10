@@ -7,7 +7,7 @@
 * **PLoch**
     * [**Basic Concepts**](https://github.com/ja3067/Loch/wiki/Getting-Started)
     * **Functions**
-        * [**Set-Up**]()
+        * [**Definition**]()
         * [**Control**]()
     * **Data Structures**
         * [**Mass**](https://github.com/ja3067/Loch/wiki/Mass)

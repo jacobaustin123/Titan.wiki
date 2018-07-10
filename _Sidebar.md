@@ -6,6 +6,9 @@
     * [**Set Up**](https://github.com/ja3067/Loch/wiki/Set-Up)
 * **PLoch**
     * [**Basic Concepts**](https://github.com/ja3067/Loch/wiki/Getting-Started)
+    * **Functions**
+        *[**Set-Up**]()
+        *[**Control**]()
     * **Data Structures**
         * [**Mass**](https://github.com/ja3067/Loch/wiki/Mass)
         * [**Spring**](https://github.com/ja3067/Loch/wiki/Spring) 

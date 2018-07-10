@@ -20,7 +20,7 @@
 * [Git](https://git-scm.com/downloads)
 * OpenGL, glm, and glfw3 packages (can be installed using apt-get, or your distribution's package manager).
 
-## Overview
+## Windows Installation:
 
 * Download and install Microsoft Visaul Studio 2015
 * Download and install Nvidia's CUDA Tookit
@@ -67,13 +67,13 @@ PS> cd .vcpkg
 PS> .\bootstrap-vcpkg.bat
 ```
 
-* Uppon completion of the process set up user-wide integration by running (note: requires admin on first use):
+* Upon completion of the process set up user-wide integration by running (note: requires admin on first use):
 
 ``` info-string  
 PS> .\vcpkg integrate install
 ```
 
-* Reset PowerSehll. 
+* Reset PowerShell. 
 Done, vcpkg is installed and ready to isntall dependencies for you.
 
 ### Dowloading and installing dependencies
@@ -86,17 +86,30 @@ PS> ./vcpkg --triplet x64-windows install glfw3 GLEW glm
 
 This will downaload and install all the necessary dependecies into the vcpkg install folder.
 
-### Downloading and setting up Ploch 
+### Downloading and setting up Loch 
 
-***Temporary (process will be more user friendly once packaging is completed) 
-
-* Use git to clone the PLoch repository:
+* Navigate to a directory on your computer where you want the project to be stored. Then run the git clone command to download the repository to a "Loch" folder using:
 
 ```
 git clone https://github.com/ja3067/Loch.git
 ```
 
-* Create user program (main.cpp, user headers etc...) within the Loch root.
+* At the moment, we are finishing the process of packaging the library. As a temporary measure, cd into the Loch folder and checkout the CUDAasync branch in the project using
+
+```
+cd Loch
+git checkout CUDAasync
+```
+
+* Then modify the main.cpp file and add any other files you need in your project. At this point, you should be able to build the project from the command line. From the Loch folder, create a directory called build, cd to it, and then use cmake and make to compile the program.
+
+```
+mkdir build
+cd build
+cmake .. -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake # this should be the path to your vcpkg installation
+make
+./graphics
+```
 
 ### Clion (recommended IDE) 
 
@@ -109,4 +122,23 @@ To build and run with CLion, several settings changes need to be made.
 * Edit the configuration in Run/Edit Configurations by setting the working directory to the [Loch root]/src. Note that there is a bug in CLion with CUDA support that causes it to run the wrong executable - if CLion is unable to run the executable, manually run the graphics or nographics executables in .../Loch/cmake-build-debug. 
 
 * If the program is unable to find the shaders, manually copy the Loch/src/shaders directory to cmake-build-debug.
+
+## Linux Installation:
+
+Linux installation is much simpler. Simply run
+
+```
+sudo apt-get install glfw3 glm GLEW
+https://github.com/ja3067/Loch.git
+```
+
+then create a build directory, run cmake, make, and run the executable.
+
+```
+mkdir build
+cd build
+cmake ..
+make
+./graphics
+```
 

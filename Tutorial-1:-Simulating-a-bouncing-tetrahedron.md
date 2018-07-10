@@ -76,7 +76,7 @@ Spring * s5 = sim.createSpring(m2, m4);
 Spring * s6 = sim.createSpring(m3, m4);
 ```
 
-**7.** Set Mass and Spring Properties
+**7. Set Mass and Spring Properties**
 
 After creating the masses and springs it is possible to set custom properties for each of them. This tutorial achieves a visually accurate bouncing tetrahedron motion by modifying the properties of the springs and leaving the masses default properties unmodified. Specifically, the user will employ the ```default RestLenght()``` and ```setSpringConstant()``` functions. 
 
@@ -118,5 +118,4 @@ sim.run;
 **10. Compile and run**  
 Once the code is finished, the user may choose to compile the graphics or non graphics branch of the project and run the output executable manually. 
 
-## Result 
 

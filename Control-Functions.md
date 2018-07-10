@@ -1,9 +1,7 @@
 ## ```start(double t)```
-### **Description** 
 Starts the simulation setiing the global time of the simulation ```T``` to 0 . Also initiates the graphics kernels needed for graphics branch (optional). Optional argument: duration of the simulation ```t``` (can be specified separately later by manually creating a breakpoint using ```setBreakpoint```). 
 
 ## ```stop()```
-### **Description** 
 Stops the simulation indefinitely.
 
 ## ```pause(double t)```

@@ -1,19 +1,18 @@
 ## ```start(double t)```
-Starts the simulation setiing the global time of the simulation ```T``` to 0 . Also initiates the graphics kernels needed for graphics branch (optional). Optional argument: duration of the simulation ```t``` (can be specified separately later by manually creating a breakpoint using ```setBreakpoint```). 
+Starts the simulation setiing the global time of the simulation ```T``` to 0. Also initiates the graphics kernels needed for graphics branch (optional). 
+
+Optional argument: duration of the simulation ```t``` (can be specified separately later by manually creating a breakpoint using ```setBreakpoint```). 
 
 ## ```stop()```
 Stops the simulation indefinitely.
 
 ## ```pause(double t)```
-### **Description** 
 Pauses the user thread until time ```t```. 
 
 ## ```resume()```
-### **Description** 
 Resumes the GPU thread. 
 
 ## ```time()```
-### **Description** 
 Returns the simulation global time. 
 ### **Sample Code**
 ```c++
@@ -25,7 +24,6 @@ t = time();
 t: 5.0
 ```
 ## ```wait(double t)```
-### **Description** 
 Pauses the user thread for ```t``` seconds.  
 ### **Sample Code**
 ```c++
@@ -35,7 +33,6 @@ t = time();
 t: 5.0
 ```
 ## ```waitUntil(double t)```
-### **Description** 
 Pauses the user thread until time ```t```.  
 ### **Sample Code**
 ```c++
@@ -46,7 +43,6 @@ t = time();
 t: 5.0
 ```
 ## ```waitForEvent(double t)```
-### **Description** 
 Pauses the user thread until the next breakpoint.  
 ### **Sample Code**
 ```c++
@@ -57,7 +53,6 @@ t = time();
 t: 10.0
 ```
 ## ```running()```
-### **Description** 
 Returns the simulation's running status.
 ### **Sample Code**
 ```c++

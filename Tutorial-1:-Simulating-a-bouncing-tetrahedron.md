@@ -13,12 +13,12 @@
 ## Step-by-step procedure 
 The user should start by creating a main.cpp file for our code. This file will include the main user code and call Loch to start set up and begin the simulation.
 
-**1.** Start a c++ project
+**1. Start a c++ project**
 
 First we need to start by creating a main.cpp file for our code. This file will include the main user code and call Loch to start set up and begin the simulation.
 
 
-**2.** Include standard header files
+**2. Include standard header files**
 
 Next we will include some standard c++ header files that are needed to run the code and compute the coordinate of the tetrahedron's vertices. 
 
@@ -28,7 +28,7 @@ Do this by adding the following lines of code at the beggining of your main.cpp 
 #include <stdlib.h>
 #include <cmath>
 ```
-**3.** Include Loch  
+**3. Include Loch**  
 
 Once the standard headers have been included it is time to include the actual Loch library. This will enable your code to recognise Loch functions and run the simulation. Include Loch by adding the folling line of code after the header files:
 
@@ -37,7 +37,7 @@ Once the standard headers have been included it is time to include the actual Lo
 ``` 
 
 
-**4.** Compute the tetrahedron properties
+**4. Compute the tetrahedron properties**
 
 At this point your ```main.cpp``` file should be prepared to run Loch code and start defining the simulation. Begin by computing the geometrical properties the tetrahedron you want to simulate:   
 
@@ -49,7 +49,7 @@ double D = sqrt(pow((L/2),2) + pow(R,2)); // Base triangle hypotenuse lenght
 double H = sqrt(pow(L,2) - pow(D,2)); // Tetrahedron height
 ```
 
-**5.** Create masses for each of the trahedron's vertices
+**5. Create masses for each of the trahedron's vertices**
 
 Once you have found the properties of the tetrahedron you may begin to define the simulation environment and recreate it by creating a mass at the coordinate of each of its vertices. Note: In order to create an interesting simulation we will create the masses at a certain height above the ground (which we will later specify to be at z=0) and will slightly shift one of them (observe how m4's x-coordinate is not 0) to introduce asimmetry in the simulation and obtain an interesting motion. 
 
@@ -62,7 +62,7 @@ Mass * m3 = sim.createMass(Vec(0, D, 10));
 Mass * m4 = sim.createMass(Vec(0.1, 0, 10 - H));
 ```
 
-**6.** Create springs between the masses 
+**6. Create springs between the masses** 
 
 Once the masses have been created it is necessary to create springs between them. This can be done by using the Loch ```createSpring()``` function and inputing each of the spring's side masses. Note that a tetrahedron with 4 masses requires 6 springs to connect all them. Create the springs by adding the following code:
 
@@ -92,7 +92,7 @@ sim.setSpringConstant(10000); // Spring constant [N/m]
 sim.setMassDeltaT(0.0001); //Simulation Time resolution [s]
 ```
 
-**8.** Create a ground contact to simulate the ground plane
+**8. Create a ground contact to simulate the ground plane**
 
 After fully defining the simulation object, that is, the tetrahedron, the user may choose to define contact or constraint conditions. In this tutorial, a plane contact defined at z=0 will be used to simulate a gorund plane. 
 
@@ -104,7 +104,7 @@ Plane * p = sim.createPlane(Vec(0, 0, 1);
 
 Note: Unline constraint elements, which need to be defined and associated to masses, Contacts only need to be defined in order to work.
 
-**9.** Set up the simulation runtime 
+**9. Set up the simulation runtime** 
 Having finished setting all of the simulation elements, the user may choose to set a duration and start the simulation. A simulation runtime (how long the simulation will run for in virtual time) can be set by creating a runtime double variable. 
 
 The simulation may be scheduled and first run by adding the following lines of code:
@@ -115,7 +115,7 @@ double runtime = 20; // Simulation will stop afer 20s
 sim.run;
 ```
 
-**10.** Compile and run  
+**10. Compile and run**  
 Once the code is finished, the user may choose to compile the graphics or non graphics branch of the project and run the output executable manually. 
 
 ## Result 

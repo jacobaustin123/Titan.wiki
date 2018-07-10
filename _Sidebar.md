@@ -8,7 +8,7 @@
     * [**Basic Concepts**](https://github.com/ja3067/Loch/wiki/Getting-Started)
     * **Functions**
         * [**Definition**]()
-        * [**Control**]()
+        * [**Control**](https://github.com/ja3067/Loch/wiki/Control-Functions)
     * **Data Structures**
         * [**Mass**](https://github.com/ja3067/Loch/wiki/Mass)
         * [**Spring**](https://github.com/ja3067/Loch/wiki/Spring) 

@@ -84,7 +84,7 @@ Done, vcpkg is installed and ready to isntall dependencies for you.
 PS> ./vcpkg --triplet x64-windows install glfw3 GLEW glm
 ```
 
-This will downaload and install all the necessary dependecies into the vcpkg install folder.
+This will download and install all the necessary dependecies into the vcpkg install folder.
 
 ### Downloading and setting up Loch 
 

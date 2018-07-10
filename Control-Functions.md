@@ -13,7 +13,6 @@ Pauses the user thread until time ```t```.
 ## ```resume()```
 ### **Description** 
 Resumes the GPU thread. 
-### **Sample Code**
 
 ## ```time()```
 ### **Description** 

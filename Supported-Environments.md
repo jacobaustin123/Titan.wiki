@@ -8,5 +8,5 @@ PLoch is written in C++ and is compatible with several programming environments.
 * Windows, Linux 
 
 **Requirements:**
-* 64-bit machine and OS
-* NVIDIA CUDA Toolkit 
+* 64-bit machine running Windows or Linux
+* A dedicated Nvidia graphics card

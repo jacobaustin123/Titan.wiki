@@ -4,6 +4,7 @@
 * **Quickstart** 
     * [**Requirements**](https://github.com/ja3067/Loch/wiki/Supported-Environments)
     * [**Set Up**](https://github.com/ja3067/Loch/wiki/Set-Up)
+    * [**Creating A New Project**](https://github.com/ja3067/Loch/wiki/Creating-a-New-Project)
 * **PLoch**
     * [**Basic Concepts**](https://github.com/ja3067/Loch/wiki/Getting-Started)
     * **Functions**

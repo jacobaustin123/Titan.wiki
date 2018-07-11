@@ -20,4 +20,8 @@ and after creating an executable, link the Loch library using
 target_link_libraries(EXECUTABLE_NAME Loch) # include your executable name here
 ```
 
-When the project is built the first time, it will build the Loch library and import all necessary dependencies. After the first use, the library will not need to be rebuilt.
+When the project is built the first time, it will build the Loch library and import all necessary dependencies. After the first use, the library will not need to be rebuilt. Note that, when using the master branch, any project you compile with Windows will have to reference the vcpkg directory, i.e. it will need to be built using
+
+```
+cmake -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake
+```

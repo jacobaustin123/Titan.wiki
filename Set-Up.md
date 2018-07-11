@@ -1,7 +1,7 @@
 ## Software Requirements 
 
 ### Windows
-* [Microsoft Visaul Studio 2015](https://msdn.microsoft.com/en-us/library/e2h7fzkw.aspx)
+* [Microsoft Visual Studio 2015](https://msdn.microsoft.com/en-us/library/e2h7fzkw.aspx)
 * [Nvidia CUDA Toolkit](https://developer.nvidia.com/cuda-downloads)  
 * [Git](https://git-scm.com/downloads)
 * OpenGL, glm, and glfw3 packages (can be installed using [vcpkg](https://github.com/Microsoft/vcpkg))
@@ -22,28 +22,28 @@
 
 ## Windows Installation:
 
-* Download and install Microsoft Visaul Studio 2015
-* Download and install Nvidia's CUDA Tookit
-* Download and install git  
+* Download and install Microsoft Visual Studio 2015 _(Visual Studio 2017 does not work with CUDA, currently)_
+* Download and install Nvidia's CUDA Toolkit
+* Download and install git
 * Download and set up vcpkg using git 
-* Dowload and install dependencies using vcpkg
-* Set up Ploch 
+* Download and install dependencies using vcpkg
+* Set up Loch
  
 ## Step-by-Step installation process
 
 ### Download and install Microsoft Visual Studio 2015 
-* Download Microsoft Visaul Studio 2015 from the provided [link](https://msdn.microsoft.com/en-us/library/e2h7fzkw.aspx). Note: do not donload MVS 2017, there are several incompatibilities with CUDA and only MVS 2015 is guaranteed to work. You may need a Microsoft Developer tool to download MVS 2015. 
+* Download Microsoft Visual Studio 2015 from the provided [link](https://msdn.microsoft.com/en-us/library/e2h7fzkw.aspx). Note: do not download MVS 2017, there are several incompatibilities with CUDA and only VS 2015 is guaranteed to work. You may need a Microsoft Developer tool to download VS 2015. 
 
-* Install MVS 2015 by following the installer instructions. 
+* Install VS 2015 by following the installer instructions. 
 
-* Note: MVS 2015 is only downloaded for use of its MVS v140.0 compiller with CUDA. Its use as an IDE is not required.   
+* Note: VS 2015 is only needed for the v140 Visual Studio compiler. You do not need to use the Visual Studio IDE.
 
 ### Downloading and installing CUDA 
 * Download Nvidia CUDA Toolkit from the provided [link](https://developer.nvidia.com/cuda-downloads).
 
 * Follow quick installation procedure.
 
-* Note: If the installation fails, try again this time clicking the advanced installation tab and unchecking Visual Studio Integration. This is a known CUDA big caused by incompatibilities with some visual studio versions that may be installed in your machine.
+* Note: If the installation fails, try again using the advanced installation tab and unchecking Visual Studio Integration. This is a known CUDA big caused by incompatibilities with some Visual Studio versions.
 
 ### Downloading and installing Git 
 * Download Git at the provided [link](https://git-scm.com/downloads).
@@ -51,65 +51,70 @@
 
 ### Downloading and setting up vcpkg 
 
+**Note: the remaining steps can be skipped if the user only intends to use the nographics version. Simply skip to the Downloading and Setting Up Loch section. **
+
 * Go to the provided [link](https://github.com/Microsoft/vcpkg).
-* Clone the vcpkg repository into your device by using git. In order to do this, open Microsoft PowerShell and type the following commands. 
+* Clone the vcpkg repository into your device by using git. In order to do this, open Microsoft PowerShell and run the following commands. 
 
 ``` 
-PS >cd C:/
-PS >git clone https://github.com/Microsoft/vcpkg.git
+cd C:/
+git clone https://github.com/Microsoft/vcpkg.git
 ```
 This set of commands will create a folder named vcpkg in your C directory and download vcpkg to it. 
 
 * Next, to set up vcpkg type the following commands:
 
 ```
-PS> cd .vcpkg
-PS> .\bootstrap-vcpkg.bat
+cd vcpkg
+.\bootstrap-vcpkg.bat
 ```
 
-* Upon completion of the process set up user-wide integration by running (note: requires admin on first use):
+* Next, set up user-wide integration by running the following (note: requires admin on first use):
 
 ``` info-string  
-PS> .\vcpkg integrate install
+.\vcpkg integrate install
 ```
 
 * Reset PowerShell. 
-Done, vcpkg is installed and ready to isntall dependencies for you.
+Now vcpkg is installed and ready to handle dependencies.
 
 ### Dowloading and installing dependencies
 
 * From the vcpkg directory run:
 
 ```
-PS> ./vcpkg --triplet x64-windows install glfw3 GLEW glm
+./vcpkg --triplet x64-windows install glfw3 GLEW glm
 ```
 
 This will download and install all the necessary dependecies into the vcpkg install folder.
 
 ### Downloading and setting up Loch 
 
-* Navigate to a directory on your computer where you want the project to be stored. Then run the git clone command to download the repository to a "Loch" folder using:
+* Navigate to a directory on your computer where you want the library to be stored. Then run the git clone command to download the repository to a "Loch" folder using:
 
 ```
 git clone https://github.com/ja3067/Loch.git
 ```
 
-* At the moment, we are finishing the process of packaging the library. As a temporary measure, cd into the Loch folder and checkout the CUDAasync branch in the project using
+The library provides two versions in separate git branches. The main master branch provides basic OpenGL graphics to help visualize the simulations. This branch will be active by default. To disable graphics (which also removes the need for most of the dependencies), git checkout the nographics branch using
 
 ```
-cd Loch
-git checkout CUDAasync
+git checkout nographics
 ```
 
-* Then modify the main.cpp file and add any other files you need in your project. At this point, you should be able to build the project from the command line. From the Loch folder, create a directory called build, cd to it, and then use cmake and make to compile the program.
+from the Loch folder.
+
+* The library is not installed and ready for use. To test the library, navigate to the Loch directory and run the following:
 
 ```
 mkdir build
 cd build
-cmake .. -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake # this should be the path to your vcpkg installation
+cmake ../test -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake # this should be the path to your vcpkg installation
 make
-./graphics
+./test1
 ```
+
+This should display a bouncing ball which should close after 10 seconds.
 
 ### Clion (recommended IDE) 
 
@@ -129,16 +134,5 @@ Linux installation is much simpler. Simply run
 
 ```
 sudo apt-get install glfw3 glm GLEW
-https://github.com/ja3067/Loch.git
+git clone https://github.com/ja3067/Loch.git
 ```
-
-then create a build directory, run cmake, make, and run the executable.
-
-```
-mkdir build
-cd build
-cmake ..
-make
-./graphics
-```
-

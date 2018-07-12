@@ -6,20 +6,13 @@ The simplest discrete unit in a simulation. Point masses are described by a set 
 
 ``` c++
 double m; // mass in kg
-
 double delta_t; // update interval
-
-double t; // local time
-
+double T; // local time
 Vec pos; // position in m
-
 Vec vel; // velocity in m/s
-
 Vec acc; // acceleration in m/s^2
-
 Vec force; // force in kg m / s^2
-
-Vec color; // color of mass
+Vec color; // color of mass, only included if graphics are included.
 ```
 ## Methods
 

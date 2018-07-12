@@ -1,0 +1,113 @@
+## Setup
+
+Now that the library is installed, you can begin setting up your first project. We will be building a simple cube simulation with a global plane constraint (causing it to bounce).
+
+### Headers
+
+All of the library headers can be found in <Loch/sim.h>, which is exported to a global location when the library is built and installed. When not using CMake to build the project, you may need to manually add the header path to  the XCode or Visual Studio project (on Windows, the path is C:/Project Files/Loch/include/Loch, and on Linux and Mac OS it is /usr/local/include/Loch). 
+
+To start:
+
+```C++
+#import <Loch/sim.h>
+```
+
+### Setting up the cube
+
+We create the cube by adding individual masses. They are positioned at the corners of a cube spanning [0, 1] x [0, 1] x [0, 1].
+
+```C++
+int main() {
+    Simulation sim; // create the basic simulation object.
+    Mass * m1 = sim.createMass(Vec(0, 0, 0);
+    Mass * m2 = sim.createMass(Vec(1, 0, 0);
+    Mass * m3 = sim.createMass(Vec(1, 1, 0);
+    Mass * m4 = sim.createMass(Vec(0, 1, 0);
+    Mass * m5 = sim.createMass(Vec(0, 0, 1);
+    Mass * m6 = sim.createMass(Vec(1, 0, 1);
+    Mass * m7 = sim.createMass(Vec(1, 1, 1);
+    Mass * m8 = sim.createMass(Vec(0, 1, 1);
+```
+
+Then we add springs connecting the masses at the corners.
+
+```C++
+    Spring * s1 = sim.createSpring(m1, m2);
+    Spring * s1 = sim.createSpring(m2, m3);
+    Spring * s1 = sim.createSpring(m3, m4);
+    Spring * s1 = sim.createSpring(m4, m1);
+
+    Spring * s1 = sim.createSpring(m1, m5);
+    Spring * s1 = sim.createSpring(m5, m8);
+    Spring * s1 = sim.createSpring(m8, m4);
+
+    Spring * s1 = sim.createSpring(m8, m7);
+    Spring * s1 = sim.createSpring(m5, m6);
+
+    Spring * s1 = sim.createSpring(m2, m6);
+    Spring * s1 = sim.createSpring(m6, m7);
+    Spring * s1 = sim.createSpring(m3, m7);
+```
+
+As expected, we have added 11 springs, one for each side of the cube. The library also includes a createCube function, which more or less performs this computation for you (with a fully connected spring).
+
+### Adding a plane constraint
+
+Next, we'd like to constraint the plane to stay above the xy-plane, which we can do with the sim.createPlane command. The function takes two arguments, a Vec object _(a, b, c)_ which specifies the normal vector to the plane, and a double _d_ which specifies the offset (i.e. the plane is defined as ax + by + cz = d). All masses are then constrained to lie in the positive half-space defined by the plane and its orientation.
+
+```C++
+    sim.createPlane(Vec(0, 0, 1), 0); // our plane has a unit normal in the z-direction, with 0 offset.
+```
+
+### Starting the simulation
+
+The simulation runs asynchronously, so the user can continue to run commands while it is running. In this case, we do not need to make modifications during the run, so we can just start the simulation and let it run until it is finished.
+
+```C++
+    double runtime = 10.0;
+    sim.start(runtime);
+}
+```
+
+### The finished program:
+
+The full program now looks like this:
+
+```C++
+#import <Loch/sim.h>
+
+int main() {
+    Simulation sim; // create the basic simulation object.
+    Mass * m1 = sim.createMass(Vec(0, 0, 0);
+    Mass * m2 = sim.createMass(Vec(1, 0, 0);
+    Mass * m3 = sim.createMass(Vec(1, 1, 0);
+    Mass * m4 = sim.createMass(Vec(0, 1, 0);
+    Mass * m5 = sim.createMass(Vec(0, 0, 1);
+    Mass * m6 = sim.createMass(Vec(1, 0, 1);
+    Mass * m7 = sim.createMass(Vec(1, 1, 1);
+    Mass * m8 = sim.createMass(Vec(0, 1, 1);
+
+    Spring * s1 = sim.createSpring(m1, m2);
+    Spring * s1 = sim.createSpring(m2, m3);
+    Spring * s1 = sim.createSpring(m3, m4);
+    Spring * s1 = sim.createSpring(m4, m1);
+
+    Spring * s1 = sim.createSpring(m1, m5);
+    Spring * s1 = sim.createSpring(m5, m8);
+    Spring * s1 = sim.createSpring(m8, m4);
+
+    Spring * s1 = sim.createSpring(m8, m7);
+    Spring * s1 = sim.createSpring(m5, m6);
+
+    Spring * s1 = sim.createSpring(m2, m6);
+    Spring * s1 = sim.createSpring(m6, m7);
+    Spring * s1 = sim.createSpring(m3, m7);
+
+    sim.createPlane(Vec(0, 0, 1), 0); // our plane has a unit normal in the z-direction, with 0 offset.
+
+    double runtime = 10.0;
+    sim.start(runtime);
+}
+```
+
+

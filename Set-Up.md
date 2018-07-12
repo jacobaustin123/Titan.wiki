@@ -104,17 +104,29 @@ git checkout nographics
 
 from the Loch folder.
 
-* The library is not installed and ready for use. To test the library, navigate to the Loch directory and run the following:
+* In order to use the library with other C++ applications, you need to build and install the library. The library is designed to be built and installed with CMake. To do so, from the Loch folder, run:
 
 ```
 mkdir build
 cd build
-cmake ../test -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake # this should be the path to your vcpkg installation
+cmake .. -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake # this should be the path to your vcpkg installation
+make install
+```
+This may take a few minutes. This will build the library and copy the relevant files to a central directory on your computer (on Windows, this is C:/Program Files/Loch, on Mac and Linux /usr/local/include/Loch). Now you can include it in other projects.
+
+### Testing
+
+The library comes with several tests which demonstrate basic aspects of the program. To run the tests, navigate to Loch/tests/test1 and run 
+
+```
+mkdir build
+cd build
+cmake ..
 make
 ./test1
 ```
 
-This should display a bouncing ball which should close after 10 seconds.
+This should display a bouncing ball which should close after 10 seconds. Test1 and test2 are designed to test the CUDA integration and the integrity of the installation. Now you are ready to include the library in your own project. To do this, see the Tutorials section.
 
 ### Clion (recommended IDE) 
 
@@ -124,9 +136,9 @@ To build and run with CLion, several settings changes need to be made.
 
 * Make sure the compiler in Settings/Build, Execution, Deployment/Toolchains is set to Visual Studio 2015 or 2017 (14.0).
 
-* Edit the configuration in Run/Edit Configurations by setting the working directory to the [Loch root]/src. Note that there is a bug in CLion with CUDA support that causes it to run the wrong executable - if CLion is unable to run the executable, manually run the graphics or nographics executables in .../Loch/cmake-build-debug. 
+* Note that there is a bug in CLion with CUDA support that causes it to run the wrong executable - if CLion is unable to run the executable, manually run the executables in your project.
 
-* If the program is unable to find the shaders, manually copy the Loch/src/shaders directory to cmake-build-debug.
+* Sometimes the make install stage is unable to work, and will require administrative privileges. To make this work, run CLion as an administrator. 
 
 ## Linux Installation:
 
@@ -135,4 +147,8 @@ Linux installation is much simpler. Simply run
 ```
 sudo apt-get install glfw3 glm GLEW
 git clone https://github.com/ja3067/Loch.git
+cd Loch
+mkdir build
+cmake ..
+make install
 ```

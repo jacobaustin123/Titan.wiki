@@ -31,10 +31,10 @@ Pulls all masses and springs in the container from the GPU to the CPU, overwriti
 Containers also provide many utility functions for setting parameters in bulk. These include:
 
 ```C++
-void setSpringConstants(double k) // set all springs to have spring constant k
-void setMasses(double m) // set all masses to have mass m
-void setDeltaT(double dt) // set all masses to have delta-t value dt
-void makeStable() // sets all springs to have rest lengths equal to their current lengths, eliminating all spring potential
+void setSpringConstants(double k); // set all springs to have spring constant k
+void setMasses(double m); // set all masses to have mass m
+void setDeltaT(double dt); // set all masses to have delta-t value dt
+void makeStable(); // sets all springs to have rest lengths equal to their current lengths, eliminating all spring potential
 ```
 
 Other utility functions will continue to be added.

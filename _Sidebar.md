@@ -1,6 +1,6 @@
 
 
-* [**Home**](https://github.com/ja3067/Loch/wiki)
+* [**Home**](https://github.com/ja3067/Loch/wiki/Loch)
 * **Quickstart** 
     * [**Requirements**](https://github.com/ja3067/Loch/wiki/Supported-Environments)
     * [**Set Up**](https://github.com/ja3067/Loch/wiki/Set-Up)

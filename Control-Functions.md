@@ -1,68 +1,74 @@
-## ```start(double t)```
-Starts the simulation setiing the global time of the simulation ```T``` to 0. Also initiates the graphics kernels needed for graphics branch (optional). 
+## Control Functions
 
-**Optional argument:** duration of the simulation ```t``` (can be specified separately later by manually creating a breakpoint using ```setBreakpoint```). 
+These functions handle the asynchronous simulation control. The user can start the simulation, stop it and free memory, or pause it in order to issue get/set commands. The simulation MUST be paused in order for get/set commands to be issued.
 
-## ```stop()```
-Stops the simulation indefinitely.
+### ```void sim.start(double runtime)```
 
-## ```pause(double t)```
-Pauses the user thread until time ```t```. 
+Starts the simulation, setting the global time of the simulation ```T``` to 0. Also initiates the OpenGL graphics rendering window and copies user-specified objects to GPU memory. As a performance consideration, it is best to create as many objects as possible before calling sim.start.
 
-## ```resume()```
-Resumes the GPU thread. 
+**Optional argument:** The runtime argument is optional, and the simulation will run indefinitely if it is not specified. The simulation can be manually stopped later by calling sim.stop().
 
-## ```time()```
+### ```void sim.stop()```
+
+Stops the simulation permanently, freeing all allocated memory. No commands can be issued after sim.stop is called.
+
+### ```void sim.pause(double time)```
+
+Pauses the simulation at a given time, allowing the user to perform get and set operations. **This is a blocking command** on the CPU, and it should only be called when the user is ready to apply updates to the GPU and has no further computations to perform on the CPU.
+
+### ```void sim.resume()```
+
+Resumes the GPU thread, continuing the physics simulation.
+
+### ```double sim.time()```
 Returns the simulation global time. 
+
 ### **Sample Code**
 ```c++
 sim.start();
-while (time() < 5.0){
-    ...
-}
-t = time();
-t: 5.0
+// perform computations
+sim.pause(1.0);
+sim.set(...);
+sim.resume();
 ```
-## ```wait(double t)```
-Pauses the user thread for ```t``` seconds.  
+
+### ```void sim.wait(double t)```
+Pauses the user thread for ```T``` seconds in simulation time. Computation continues on the GPU. **This is a blocking command** on the CPU.
+
 ### **Sample Code**
-```c++
+```C++
 sim.start(); //start simulation
-sim.wait(5.0); //pause user thread for 5 seconds
-t = time();
-t: 5.0
+sim.wait(5.0); // pause user thread for 5 seconds
 ```
-## ```waitUntil(double t)```
-Pauses the user thread until time ```t```.  
+
+### ```void sim.waitUntil(double T)```
+Pauses the user thread until simulation time ```T```. **This is a blocking command** on the CPU.
+
 ### **Sample Code**
-```c++
-sim.start(); //start simulation
-sim.wait(2.0) //pause the user thread 2 seconds 
+```C++
+sim.start(); // start simulation
+sim.wait(2.0) // pause the user thread 2 seconds 
 sim.waitUntil(5.0); //pause the user thread until t = 5 seconds
-t = time();
-t: 5.0
 ```
-## ```waitForEvent(double t)```
-Pauses the user thread until the next breakpoint.  
+
+### ```void sim.waitForEvent(double t)```
+Pauses the user thread until the next breakpoint. **This is a blocking command** on the CPU.
+
 ### **Sample Code**
-```c++
+```C++
 sim.start(); //start simulation
 sim.setBreakpoint(10.0);
-sim.waitForEvent(); //pause user thread until next breakpoint;
-t = time();
-t: 10.0
+sim.waitForEvent(); //pause user thread until next breakpoint, blocks CPU until time 10.0
 ```
-## ```running()```
-Returns the simulation's running status.
+
+## ```bool sim.running()```
+
+Returns the simulation's running status. Returns false if sim.pause() or sim.stop() have been called.
+
 ### **Sample Code**
-```c++
-bool a;
-
+```C++
 sim.start(); //Simulations starts 
-a = sim.running(); 
-a: true
-
-sim.stop(); //Simulation stops
-a = sim.running();
-a: false
+sim.running(); // returns true
+sim.pause(1.0);
+sim.running(); // returns false
 ```

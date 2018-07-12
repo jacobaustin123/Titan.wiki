@@ -11,6 +11,7 @@
         * [**Setting Up the Simulation**](https://github.com/ja3067/Loch/wiki/Setting-Up-And-Modifying-The-Simulation)
         * [**Containers**](https://github.com/ja3067/Loch/wiki/Containers)
         * [**Timing and Controls**](https://github.com/ja3067/Loch/wiki/Control-Functions)
+        * [**Constraints**](https://github.com/ja3067/Loch/wiki/Constraints)
         * [**Miscellaneous**](https://github.com/ja3067/Loch/wiki/Miscellaneous)
     * **Data Structures**
         * [**Mass**](https://github.com/ja3067/Loch/wiki/Mass)

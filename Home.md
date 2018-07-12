@@ -1,4 +1,4 @@
-## Loch [Library Working Name]
+# Loch
 
 Loch is a comprehensive C++ library for GPU-accelerated physics simulation of mass-springs systems. Loch allows users to:
 

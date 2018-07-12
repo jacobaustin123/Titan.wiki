@@ -18,5 +18,5 @@
         * [**CPU**](https://github.com/ja3067/Loch/wiki/CPU)
         * [**GPU**](https://github.com/ja3067/Loch/wiki/GPU)
 * **Tutorials** 
-    * [**Tutorial 1: Creating a Bouncing Cube***](https://github.com/ja3067/Loch/wiki/Tutorial-1:-Bouncing-Cube)
+    * [**Tutorial 1: Creating a Bouncing Cube**](https://github.com/ja3067/Loch/wiki/Tutorial-1:-Bouncing-Cube)
     * [**Tutorial 2: Simulating a bouncing tetrahedron**](https://github.com/ja3067/Loch/wiki/Tutorial-2:-Simulating-a-bouncing-tetrahedron)

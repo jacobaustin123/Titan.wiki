@@ -8,7 +8,7 @@
 * **About the Loch Library**
     * [**Basic Concepts**](https://github.com/ja3067/Loch/wiki/Getting-Started)
     * **Functions**
-        * [**Setting Up the Simulation**](https://github.com/ja3067/Loch/wiki/Setting-Up-And-Modifying-The-Simulation)
+        * [**Creating and Manipulating Objects**](https://github.com/ja3067/Loch/wiki/Setting-Up-And-Modifying-The-Simulation)
         * [**Containers**](https://github.com/ja3067/Loch/wiki/Containers)
         * [**Timing and Controls**](https://github.com/ja3067/Loch/wiki/Control-Functions)
         * [**Constraints**](https://github.com/ja3067/Loch/wiki/Constraints)

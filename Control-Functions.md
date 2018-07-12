@@ -23,7 +23,7 @@ Resumes the GPU thread, continuing the physics simulation.
 ### double sim.time()
 Returns the simulation global time. 
 
-### **Sample Code**
+#### **Sample Code**
 ```c++
 sim.start();
 // perform computations
@@ -35,7 +35,7 @@ sim.resume();
 ### void sim.wait(double t)
 Pauses the user thread for ```T``` seconds in simulation time. Computation continues on the GPU. **This is a blocking command** on the CPU.
 
-### **Sample Code**
+#### **Sample Code**
 ```C++
 sim.start(); //start simulation
 sim.wait(5.0); // pause user thread for 5 seconds
@@ -44,7 +44,7 @@ sim.wait(5.0); // pause user thread for 5 seconds
 ### void sim.waitUntil(double T)
 Pauses the user thread until simulation time ```T```. **This is a blocking command** on the CPU.
 
-### **Sample Code**
+#### **Sample Code**
 ```C++
 sim.start(); // start simulation
 sim.wait(2.0) // pause the user thread 2 seconds 
@@ -54,7 +54,7 @@ sim.waitUntil(5.0); //pause the user thread until t = 5 seconds
 ### void sim.waitForEvent(double t)
 Pauses the user thread until the next breakpoint. **This is a blocking command** on the CPU.
 
-### **Sample Code**
+#### **Sample Code**
 ```C++
 sim.start(); //start simulation
 sim.setBreakpoint(10.0);
@@ -65,7 +65,7 @@ sim.waitForEvent(); //pause user thread until next breakpoint, blocks CPU until 
 
 Returns the simulation's running status. Returns false if sim.pause() or sim.stop() have been called.
 
-### **Sample Code**
+#### **Sample Code**
 ```C++
 sim.start(); //Simulations starts 
 sim.running(); // returns true

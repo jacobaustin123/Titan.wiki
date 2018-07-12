@@ -8,8 +8,9 @@
 * **About the Loch Library**
     * [**Basic Concepts**](https://github.com/ja3067/Loch/wiki/Getting-Started)
     * **Functions**
-        * [**Definition**]()
-        * [**Control**](https://github.com/ja3067/Loch/wiki/Control-Functions)
+        * [**Creating and Deleting Objects**](https://github.com/ja3067/Loch/wiki/Setting-Up-And-Modifying-The-Simulation)
+        * [**Utilities and Containers**](https://github.com/ja3067/Loch/wiki/Utilities-And-Containers)
+        * [**Timing and Controls**](https://github.com/ja3067/Loch/wiki/Control-Functions)
     * **Data Structures**
         * [**Mass**](https://github.com/ja3067/Loch/wiki/Mass)
         * [**Spring**](https://github.com/ja3067/Loch/wiki/Spring) 

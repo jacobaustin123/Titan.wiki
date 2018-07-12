@@ -2,7 +2,7 @@
 
 * [**Loch**](https://github.com/ja3067/Loch/wiki)
 * **Quickstart** 
-    * [**Requirements**](https://github.com/ja3067/Loch/wiki/Supported-Environments)
+    * [**Requirements**](https://github.com/ja3067/Loch/wiki/Requirements)
     * [**Set Up**](https://github.com/ja3067/Loch/wiki/Set-Up)
     * [**Creating A New Project**](https://github.com/ja3067/Loch/wiki/Creating-a-New-Project)
 * **About the Loch Library**

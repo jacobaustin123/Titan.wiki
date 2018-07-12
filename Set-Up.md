@@ -3,38 +3,34 @@
 * Install Microsoft Visual Studio 2015 _(Visual Studio 2017 does not work with CUDA, currently)_
 * Install the NVIDIA CUDA Toolkit
 * (Optional) Install graphics dependencies using vcpkg
-* Build the library
+* Build and install the library
  
 ## Step-by-Step installation process
 
-### Install Microsoft Visual Studio 2015 
-* Download Microsoft Visual Studio 2015 from the provided [link](https://msdn.microsoft.com/en-us/library/e2h7fzkw.aspx). Note: do not download VS 2017, there are several incompatibilities with CUDA and only VS 2015 is guaranteed to work. You may need a free Microsoft Developer account to download VS 2015. 
+### 1. Install Microsoft Visual Studio 2015
 
-* Install VS 2015 by following the installer instructions. 
+Download Microsoft Visual Studio 2015 from the provided [link](https://msdn.microsoft.com/en-us/library/e2h7fzkw.aspx) and follow the installer instructions to install the Visual C++ compiler and v140 toolkit. You do not need to install the Visual Studio IDE or any other tools. 
 
-* Note: VS 2015 is only needed for the v140 Visual C++ compiler. You do not need to use the Visual Studio IDE.
+Note: do not download VS 2017, there are several incompatibilities with CUDA and only VS 2015 is guaranteed to work. You may need a free Microsoft Developer account to download VS 2015. We are working to resolve this issue, but VS 2015 is the only stable release which is guaranteed to be compatible with CUDA.
 
-### Installing CUDA 
-* Download Nvidia CUDA Toolkit from the provided [link](https://developer.nvidia.com/cuda-downloads).
+### 2. Install NVIDIA CUDA
 
-* Follow quick installation procedure.
+Download the NVIDIA CUDA Toolkit from the provided [link](https://developer.nvidia.com/cuda-downloads) and follow the quick install instructions. If the installation fails, try again using the advanced installation tab and unchecking Visual Studio Integration. This is a known CUDA big caused by incompatibilities with some Visual Studio versions.
 
-* Note: If the installation fails, try again using the advanced installation tab and unchecking Visual Studio Integration. This is a known CUDA big caused by incompatibilities with some Visual Studio versions.
+### 3. (Optional) Install graphics dependencies
 
-### (Optional) Installing graphics dependencies
+_Note: this step can be skipped if the user only intends to use the library without graphics functionality. Simply skip to the "Building the Library" section below_
 
-**Note: the remaining steps can be skipped if the user only intends to use the nographics version. Simply skip to the Downloading and Setting Up Loch section. **
+The library optionally supports graphics rendering of the mass spring simulation using OpenGL, with utilities provided by the GLM, GLEW, and GLFW libraries. These libraries can be installed in any fashion, but the Microsoft vcpkg package manager provides a convenient method. To use vcpkg,
 
-The library optionally supports graphics rendering of the mass spring simulation using OpenGL, with utilities provided by the GLM, GLEW, and GLFW libraries. These can be installed in any fashion, but the Microsoft vcpkg package manager provides a convenient method. To use vcpkg,
-
-* Go to the vcpkg [GitHub](https://github.com/Microsoft/vcpkg) and clone the repository into your user account (ideally in C:/vcpkg) using the following:
+1. Go to the vcpkg [GitHub](https://github.com/Microsoft/vcpkg) and clone the repository into your user account (ideally in C:/vcpkg) using the following:
 
 ``` 
 cd C:/
 git clone https://github.com/Microsoft/vcpkg.git
 ```
 
-* Then follow the installation/setup instructions provided in the GitHub (reproduced here) and install the dependencies:
+2. Then follow the installation/setup instructions provided in the GitHub (reproduced here) and install the dependencies:
 
 ```
 cd vcpkg
@@ -43,9 +39,9 @@ cd vcpkg
 ./vcpkg --triplet x64-windows install glfw3 GLEW glm
 ```
 
-This will download and install all the necessary dependecies into the vcpkg install folder.
+This will download and install all the necessary dependencies into the vcpkg install folder.
 
-### Building the library
+### 4. Download the library
 
 The library does not provided any binaries in the repository, and they must be built and installed using CMake. To do so,
 
@@ -55,7 +51,15 @@ The library does not provided any binaries in the repository, and they must be b
 git clone https://github.com/ja3067/Loch.git
 ```
 
-Then build the library using the following. This may require administrative privileges. The CMake step can also be performed using the CMake GUI version by specifying the CMAKE_TOOLCHAIN_FILE explicitly as below.
+### 5. Build the library
+
+To build the library, you can either use CMake from the GUI or command line, or using the CLion or Visual Studio IDEs. 
+
+#### Using CMake:
+
+To use CMake without an IDE, run one of the following, depending on whether you want to build the graphics capability. This may require administrative privileges. The CMake step can also be performed using the CMake GUI version by specifying the CMAKE_TOOLCHAIN_FILE explicitly in the CMake GUI instead of as a command-line argument.
+
+__To enable graphics:__
 
 ```
 mkdir build
@@ -64,7 +68,7 @@ cmake .. -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake # this
 make install
 ```
 
-**If graphics are not needed, the vcpkg dependencies step can be skipped and the library can be built using the following instead:**
+__Without graphics:__
 
 ```
 mkdir build
@@ -75,31 +79,17 @@ make install
 
 This may take a few minutes. This will build the library and copy the relevant files to a central directory on your computer (on Windows, this is C:/Program Files/Loch, on Mac and Linux /usr/local/include/Loch). Now you can include it in other projects.
 
-### Testing
+#### Using CLion or Visual Studio
 
-The library comes with several tests which demonstrate basic aspects of the program. To run the tests, navigate to Loch/tests/test1 and run 
+To build and run with CLion, several settings changes need to be made.
 
-```
-mkdir build
-cd build
-cmake ..
-make
-./test1
-```
+1. First, in Settings/Build, Execution, Deployment/CMake, make sure CMake Options is set to _-DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake_ (i.e. the path to the vcpkg folder). Note: If you have vcpkg installed in a directory other than the one recommended in this guide, make the DCMAKE_TOOLCHAIN address reflects this.
 
-This should display a bouncing ball which should close after 10 seconds. Test1 and test2 are designed to test the CUDA integration and the integrity of the installation. Now you are ready to include the library in your own project. To do this, see the Tutorials section.
+2. Make sure the compiler in Settings/Build, Execution, Deployment/Toolchains is set to Visual Studio 2015 or 2017 (14.0).
 
-### Clion (recommended IDE) 
-
-To build and run with CLion, several settings changes need to be made. 
-
-* First, in Settings/Build, Execution, Deployment/CMake, make sure CMake Options is set to "-DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake" (no quotes). Note: If you have vcpkg installed in a directory other than the one recommended in this guide make the DCMAKE_TOOLCHAIN address reflects this.
-
-* Make sure the compiler in Settings/Build, Execution, Deployment/Toolchains is set to Visual Studio 2015 or 2017 (14.0).
+Next, open the Loch project in CLion. **Make sure to open CLion as an administrator when you build the library**. Once CMake has finished building, click Run/Install to build and install the library for future use.
 
 * Note that there is a bug in CLion with CUDA support that causes it to run the wrong executable - if CLion is unable to run the executable, manually run the executables in your project.
-
-* Sometimes the make install stage is unable to work, and will require administrative privileges. To make this work, run CLion as an administrator. 
 
 ## Linux Installation:
 
@@ -113,3 +103,20 @@ mkdir build
 cmake ..
 make install
 ```
+
+## Testing your installation:
+
+The library comes with several tests which demonstrate basic aspects of the program. To run the tests, navigate to Loch/tests and run 
+
+```
+mkdir build
+cd build
+cmake ../test1 -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake # this should be the path to vcpkg
+make
+./test1
+cmake ../test2 -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake # this should be the path to vcpkg
+make
+./test2
+```
+
+Both tests should display a bouncing ball which should close after 10 seconds (if graphics are enabled). These two tests are designed to test the CUDA integration and the integrity of the installation. Now you are ready to include the library in your own project. To do this, see the Tutorials section.

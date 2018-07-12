@@ -17,3 +17,4 @@ void add(Spring * s); // add a spring
 void add(Container * c); // add all masses and springs from another container
 ```
 
+The use of containers for efficient computation is highly encouraged.

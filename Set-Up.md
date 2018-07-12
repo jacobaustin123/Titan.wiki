@@ -79,7 +79,7 @@ make install
 
 This may take a few minutes. This will build the library and copy the relevant files to a central directory on your computer (on Windows, this is C:/Program Files/Loch, on Mac and Linux /usr/local/include/Loch). Now you can include it in other projects.
 
-#### Using CLion or Visual Studio
+#### Using CLion
 
 To build and run with CLion, several settings changes need to be made.
 
@@ -90,6 +90,10 @@ To build and run with CLion, several settings changes need to be made.
 Next, open the Loch project in CLion. **Make sure to open CLion as an administrator when you build the library**. Once CMake has finished building, click Run/Install to build and install the library for future use.
 
 * Note that there is a bug in CLion with CUDA support that causes it to run the wrong executable - if CLion is unable to run the executable, manually run the executables in your project.
+
+#### Using Visual Studio
+
+To use Visual Studio, please see the requirements in the [Using CMake or Visual Studio page](https://github.com/ja3067/Loch/wiki/Using-CMake-or-Visual-Studio). You must either open the Loch project as a CMake project in Visual Studio (only supported in the 2017 IDE) or manually specify dependencies on your computer (namely OpenGL, GLFW, GLM, GLEW, and CUDA). You will need to specify include directories and library locations.
 
 ## Linux Installation:
 

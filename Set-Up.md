@@ -1,72 +1,53 @@
 ## Windows Installation:
 
-* Download and install Microsoft Visual Studio 2015 _(Visual Studio 2017 does not work with CUDA, currently)_
-* Download and install Nvidia's CUDA Toolkit
-* Download and install git
-* Download and set up vcpkg using git 
-* Download and install dependencies using vcpkg
-* Set up Loch
+* Install Microsoft Visual Studio 2015 _(Visual Studio 2017 does not work with CUDA, currently)_
+* Install the NVIDIA CUDA Toolkit
+* (Optional) Install graphics dependencies using vcpkg
+* Build the library
  
 ## Step-by-Step installation process
 
-### Download and install Microsoft Visual Studio 2015 
-* Download Microsoft Visual Studio 2015 from the provided [link](https://msdn.microsoft.com/en-us/library/e2h7fzkw.aspx). Note: do not download MVS 2017, there are several incompatibilities with CUDA and only VS 2015 is guaranteed to work. You may need a Microsoft Developer tool to download VS 2015. 
+### Install Microsoft Visual Studio 2015 
+* Download Microsoft Visual Studio 2015 from the provided [link](https://msdn.microsoft.com/en-us/library/e2h7fzkw.aspx). Note: do not download VS 2017, there are several incompatibilities with CUDA and only VS 2015 is guaranteed to work. You may need a free Microsoft Developer account to download VS 2015. 
 
 * Install VS 2015 by following the installer instructions. 
 
-* Note: VS 2015 is only needed for the v140 Visual Studio compiler. You do not need to use the Visual Studio IDE.
+* Note: VS 2015 is only needed for the v140 Visual C++ compiler. You do not need to use the Visual Studio IDE.
 
-### Downloading and installing CUDA 
+### Installing CUDA 
 * Download Nvidia CUDA Toolkit from the provided [link](https://developer.nvidia.com/cuda-downloads).
 
 * Follow quick installation procedure.
 
 * Note: If the installation fails, try again using the advanced installation tab and unchecking Visual Studio Integration. This is a known CUDA big caused by incompatibilities with some Visual Studio versions.
 
-### Downloading and installing Git 
-* Download Git at the provided [link](https://git-scm.com/downloads).
-* Follow the quick installation procedure.   
-
-### Downloading and setting up vcpkg 
+### (Optional) Installing graphics dependencies
 
 **Note: the remaining steps can be skipped if the user only intends to use the nographics version. Simply skip to the Downloading and Setting Up Loch section. **
 
-* Go to the provided [link](https://github.com/Microsoft/vcpkg).
-* Clone the vcpkg repository into your device by using git. In order to do this, open Microsoft PowerShell and run the following commands. 
+The library optionally supports graphics rendering of the mass spring simulation using OpenGL, with utilities provided by the GLM, GLEW, and GLFW libraries. These can be installed in any fashion, but the Microsoft vcpkg package manager provides a convenient method. To use vcpkg,
+
+* Go to the vcpkg [GitHub](https://github.com/Microsoft/vcpkg) and clone the repository into your user account (ideally in C:/vcpkg) using the following:
 
 ``` 
 cd C:/
 git clone https://github.com/Microsoft/vcpkg.git
 ```
-This set of commands will create a folder named vcpkg in your C directory and download vcpkg to it. 
 
-* Next, to set up vcpkg type the following commands:
+* Then follow the installation/setup instructions provided in the GitHub (reproduced here) and install the dependencies:
 
 ```
 cd vcpkg
-.\bootstrap-vcpkg.bat
-```
-
-* Next, set up user-wide integration by running the following (note: requires admin on first use):
-
-``` info-string  
-.\vcpkg integrate install
-```
-
-* Reset PowerShell. 
-Now vcpkg is installed and ready to handle dependencies.
-
-### Dowloading and installing dependencies
-
-* From the vcpkg directory run:
-
-```
+./bootstrap-vcpkg.bat
+./vcpkg integrate install
 ./vcpkg --triplet x64-windows install glfw3 GLEW glm
 ```
 
 This will download and install all the necessary dependecies into the vcpkg install folder.
 
-### Downloading and setting up Loch 
+### Building the library
+
+The library does not provided any binaries in the repository, and they must be built and installed using CMake. To do so,
 
 * Navigate to a directory on your computer where you want the library to be stored. Then run the git clone command to download the repository to a "Loch" folder using:
 
@@ -74,15 +55,7 @@ This will download and install all the necessary dependecies into the vcpkg inst
 git clone https://github.com/ja3067/Loch.git
 ```
 
-The library provides two versions in separate git branches. The main master branch provides basic OpenGL graphics to help visualize the simulations. This branch will be active by default. To disable graphics (which also removes the need for most of the dependencies), git checkout the nographics branch using
-
-```
-git checkout nographics
-```
-
-from the Loch folder.
-
-* In order to use the library with other C++ applications, you need to build and install the library. The library is designed to be built and installed with CMake. To do so, from the Loch folder, run:
+Then build the library using the following. This may require administrative privileges. The CMake step can also be performed using the CMake GUI version by specifying the CMAKE_TOOLCHAIN_FILE explicitly as below.
 
 ```
 mkdir build
@@ -90,6 +63,16 @@ cd build
 cmake .. -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake # this should be the path to your vcpkg installation
 make install
 ```
+
+**If graphics are not needed, the vcpkg dependencies step can be skipped and the library can be built using the following instead:**
+
+```
+mkdir build
+cd build
+cmake .. -DNOGRAPHICS
+make install
+```
+
 This may take a few minutes. This will build the library and copy the relevant files to a central directory on your computer (on Windows, this is C:/Program Files/Loch, on Mac and Linux /usr/local/include/Loch). Now you can include it in other projects.
 
 ### Testing

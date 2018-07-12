@@ -1,25 +1,3 @@
-## Software Requirements 
-
-### Windows
-* [Microsoft Visual Studio 2015](https://msdn.microsoft.com/en-us/library/e2h7fzkw.aspx)
-* [Nvidia CUDA Toolkit](https://developer.nvidia.com/cuda-downloads)  
-* [Git](https://git-scm.com/downloads)
-* OpenGL, glm, and glfw3 packages (can be installed using [vcpkg](https://github.com/Microsoft/vcpkg))
-
-### Mac OS
-
-* Xcode Developer Tools
-* [Nvidia CUDA Toolkit](https://developer.nvidia.com/cuda-downloads)  
-* [Git](https://git-scm.com/downloads)
-* OpenGL, glm, and SDL2 packages (can be installed using homebrew)
-
-### Linux
-
-* gcc compiler (included)
-* [Nvidia CUDA Toolkit](https://developer.nvidia.com/cuda-downloads)  
-* [Git](https://git-scm.com/downloads)
-* OpenGL, glm, and glfw3 packages (can be installed using apt-get, or your distribution's package manager).
-
 ## Windows Installation:
 
 * Download and install Microsoft Visual Studio 2015 _(Visual Studio 2017 does not work with CUDA, currently)_

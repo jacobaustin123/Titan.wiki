@@ -100,7 +100,20 @@ To use Visual Studio, please see the requirements in the [Using CMake or Visual 
 Linux installation is much simpler. Simply run
 
 ```
-sudo apt-get install glfw3 glm GLEW
+sudo apt-get install glfw3 glm GLEW # or your distribution's package manager.
+git clone https://github.com/ja3067/Loch.git
+cd Loch
+mkdir build
+cmake ..
+make install
+```
+
+## Mac OS Installation:
+
+Mac OS installation is virtually identical.
+
+```
+brew install glfw3 glm GLEW # must have homebrew installed
 git clone https://github.com/ja3067/Loch.git
 cd Loch
 mkdir build

@@ -37,7 +37,7 @@ void setDeltaT(double dt); // set all masses to have delta-t value dt
 void makeStable(); // sets all springs to have rest lengths equal to their current lengths, eliminating all spring potential
 ```
 
-Other utility functions will continue to be added.
+Other utility functions will continue to be added. The container also exposes its underlying storage of masses and springs (an std::vector), so modifications can be made by accessing ```c1 -> masses``` and ```c1 -> springs```, as seen below.
 
 ## Examples:
 

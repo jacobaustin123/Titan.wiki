@@ -71,5 +71,17 @@ Copy all data from the GPU to the CPU. Updates and overwrites all CPU objects. R
 
 Copy all data from the CPU to the GPU. Updates and overwrites all GPU objects. Relatively efficient compared to large numbers of sets, and should be preferred if many objects need to be copied to the GPU.
 
+## Examples
 
+The following creates masses, connects them with a spring, modifies one of them, and pushes it to the GPU.
+
+```C++
+Mass * m1 = sim.createMass(Vec(0, 0, 1));
+Mass * m2 = sim.createMass(Vec(0, 0, -1));
+Spring * s1 = sim.createSpring(m1, m2);
+
+m1 -> m = 2.0; // set the mass to 2.0kg
+
+sim.set(m1); // pushes that change to the GPU
+```
 

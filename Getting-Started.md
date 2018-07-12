@@ -1,7 +1,7 @@
 ## **Basic Concepts** 
 
 ### **Environment** 
-PLoch runs simualtions in  virtual, closed spaces with floating point coordinate resolution and size. Coordinate spaces are not explicitly defined in memory. Instead, coordinate points relevant to the simulation are stored in memory associated to the objects occupying them.  
+Loch runs simulations in a Simulation object which holds references to user defined objects, graphics buffers, constraints, and other data. Data is held on the GPU, with the user interacting with CPU objects which can fetch data from the GPU, modify it, and push it back to the simulation in real time. The Simulation object controls things like the duration of the run, graphics/rendering options like the viewport, and GPU parameters.
 
 ### **Masses** 
 The simplest discrete simulation elements. Point masses have individual physical properties (mass, position, velocity, acceleration) and can be affected by forces exerted by different sources. 
@@ -9,10 +9,10 @@ The simplest discrete simulation elements. Point masses have individual physical
 Once one or more masses have been created and the simulation environment has been defined, the user may run the simulation to obtain physical information about the configuration's response to the environment. 
 
 ### **Springs** 
-Springs connect pairs of masses together and apply Hooke forces. 
+Springs connect pairs of masses together and apply simple Hooke's law forces. These forces are applied in parallel on the GPU, achieving a substantial performance improvement over a CPU based system.
 
 ### **Containers** 
-Masses connected by springs may belong to continuous groups of connected elements, or "containers". Modifications applied to a container affect all masses and springs belonging to it, enabling intuitive control of complex simulations. Users may create a container by first initializing the lattice object and then associating masses and springs to it.
+Masses and springs may belong to Containers which enable efficient and convenient transfers of information to and from the GPU. Once a mass or spring as been creating, it can be added to a container of related objects. Then this container can be push to or pulled from the GPU as a single unit, avoiding expensive copies and tedious boilerplate code.
 
 ### **Forces** 
 
@@ -27,7 +27,6 @@ Contacts are predefined simulation elements that apply forces to masses when cer
 Contacts included in PLoch:
 
 * **Plane:** Applies a normal force based on the masse’s displacement after breaching one face of the plane. 
-
 * **Sphere:** Applies a normal force based on the masses’ displacement after breaching the sphere’s surface. 
 
 ### **Constraints** 
@@ -36,22 +35,17 @@ Constraints are positional limitations imposed on masses. Constraints need to be
 
 Constraints included in PLoch:
 
-* **Anchor :** Fixes the mass to one position.
-* **Direction :** Constraints the movement of masses to one direction only. 
-
+* **Direction:** Constraints the movement of masses to one direction only. 
 * **Plane:** Constraints the movement of masses to a plane. The plane is defined by a normal vector and and the masse’s position at the time of its application. 
+
+Masses can also be marked as "fixed", meaning that they cannot move, and drag can be specified on individual masses, which will be applied according to a C v^2 law.
 
 ### **Time**
 
 ## Dynamic Simulations 
 
-PLoch enables dynamic simulations through modifications of the simulation data mid-run. These changes can either be spontaneous or scheduled to take place at specific points in the simulation timeline. Additionally, the user retains control of the CPU  after the simulation has started. PLoch runs simulations on the GPU in parallel to the user thread on the CPU, enabling retrieval, analysis and modification of the simulation data at any point in time. 
+The Loch simulation environment is asynchronous and dynamic. The user can make arbitrary modifications to the simulation during the run, and these will be immediately reflected in the simulation. The user can:
 
-Users may engage in the following actions during a hot run:
-
-* Retrieval of simulation data (getters)
-* Modification of simulation data (setters)
-* Independent CPU activity from PLoch (data analysis)
-
-
-
+* Fetch values from the GPU using sim.get(...)
+* Push values to the GPU using sim.set(...)
+* Add constraints and modify parameters of the simulation.

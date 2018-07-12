@@ -11,8 +11,6 @@ double delta_t; // update interval
 
 double t; // local time
 
-double c; //drag coefficient
-
 Vec pos; // position in m
 
 Vec vel; // velocity in m/s
@@ -22,42 +20,23 @@ Vec acc; // acceleration in m/s^2
 Vec force; // force in kg m / s^2
 
 Vec color; // color of mass
-
-std::vector<Constraint *> constraints; // vector of associated constraints 
-
-int fixed; // is the mass position fixed?
 ```
 ## Methods
 
-### Set
-``` c++
-setMass(m) // Sets mass to m in [kg] 
+``` C++
+void addConstraint(CONSTRAINT_TYPE type, const Vec & v, double num);
 
-setPos(pos) // Sets mass’s position, where poss is an std:vec in [m].
+void setDrag(double C);
+void fix();
+void unfix();
 
-setVel(vel) // Sets mass’s velocity, where vel is an std:vec in [m/s].
-
-setAcc(acc) // Sets mass’s acceleration, where acc is an std:vec in [m/s^2]
-
-setDelta(dt) // Sets mass’s local time step size, where dt is a double in [s]
+void clearConstraints(CONSTRAINT_TYPE type);
+void clearAllConstraints();
 ```
-### Get
-``` c++
-getMass() // Returns all Mass properties
 
-time() // Returns local mass time
+The CONSTRAINT_TYPE is an enum which specifies the types of constraints which are allowed to be used. In particular, those include
 
-deltat() // Returns time resolution    
-
-getPosition() // Returns mass position
-
-getVelocity() // Returns mass velocity  
-
-getAcceleration() // Returns mass acceleration 
-
-getForce() // Returns force exerted on mass  
-
-getDrag() //Returns drag coefficient 
-
-isFixed() // Returns fixed condition
-```
+* CONSTRAINT_PLANE: a constraint which forces the mass to stay in a certain plane specified by a normal vector. The double here functions as a coefficient of friction.
+* CONTACT_PLANE: a contact constraint which forces the mass to stay in a half space specified by a normal vector and offset (same as the global Plane, ax + by + cz = d). 
+* BALL: a contact constraint which forces the mass to stay in the outside of a ball with specified center vector and radius. 
+* DIRECTION: a constraint which forces the mass to stay in a given line specified by a tangent vector. The double here functions as a coefficient of friction.

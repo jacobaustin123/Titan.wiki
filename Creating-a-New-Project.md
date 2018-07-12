@@ -3,7 +3,7 @@
 The Loch library is built using CMake and is intended to be included in a CMake project. In a new project, to import the Loch library, simply include the lines
 
 ```cmake
-find_package(Loch)
+find_package(Loch CONFIG REQUIRED)
 if (Loch_FOUND)
     message(STATUS "Loch FOUND")
     include_directories(${Loch_INCLUDE_DIRS})

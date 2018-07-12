@@ -40,8 +40,6 @@ Constraints included in PLoch:
 
 Masses can also be marked as "fixed", meaning that they cannot move, and drag can be specified on individual masses, which will be applied according to a C v^2 law.
 
-### **Time**
-
 ## Dynamic Simulations 
 
 The Loch simulation environment is asynchronous and dynamic. The user can make arbitrary modifications to the simulation during the run, and these will be immediately reflected in the simulation. The user can:

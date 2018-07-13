@@ -83,13 +83,13 @@ This may take a few minutes. This will build the library and copy the relevant f
 
 To build and run with CLion, several settings changes need to be made.
 
-1. First, in Settings/Build, Execution, Deployment/CMake, make sure CMake Options is set to _-DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake_ (i.e. the path to the vcpkg folder). Note: If you have vcpkg installed in a directory other than the one recommended in this guide, make the DCMAKE_TOOLCHAIN address reflects this.
+1. First, in Settings/Build, Execution, Deployment/CMake, make sure CMake Options is set to "-DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake" (i.e. the path to the vcpkg folder, no quotes). Note: If you have vcpkg installed in a different directory, use that path instead.
 
-2. Make sure the compiler in Settings/Build, Execution, Deployment/Toolchains is set to Visual Studio 2015 or 2017 (14.0).
+2. Make sure the compiler in Settings/Build, Execution, Deployment/Toolchains is set to Visual Studio 2015 or 2017 (14.0), and the architecture is set to 64-bit (amd64 on Windows).
 
-Next, open the Loch project in CLion. **Make sure to open CLion as an administrator when you build the library**. Once CMake has finished building, click Run/Install to build and install the library for future use.
+Next, open the Loch project in CLion. **Make sure to open CLion as an administrator when you build the library. Windows requires admin privileges to install the library in the Program Files directory**. Once CMake has finished building, click Run/Install to build and install the library for future use.
 
-* Note that there is a bug in CLion with CUDA support that causes it to run the wrong executable - if CLion is unable to run the executable, manually run the executables in your project.
+* Note that there is a bug in CLion with CUDA support that causes it to run the wrong executable - if CLion is unable to run an executable, manually run the executables in the project directory.
 
 #### Using Visual Studio
 

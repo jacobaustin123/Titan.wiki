@@ -16,6 +16,21 @@ Stops the simulation permanently, freeing all allocated memory. No commands can 
 
 Pauses the simulation at a given time, allowing the user to perform get and set operations. **This is a blocking command** on the CPU, and it should only be called when the user is ready to apply updates to the GPU and has no further computations to perform on the CPU.
 
+#### **Sample Code**
+
+```C++
+double runtime = 20.0
+sim.start(runtime); // run for 20 seconds
+
+while (True) {
+    sim.pause(sim.time() + 1.0); // CPU hangs
+    sim.getAll();
+    sim.setSpringConstants(1000 * rand()); // set all spring constants to 1000
+    sim.setAll();
+    sim.resume();
+}
+````   
+    
 ### void sim.resume()
 
 Resumes the GPU thread, continuing the physics simulation.

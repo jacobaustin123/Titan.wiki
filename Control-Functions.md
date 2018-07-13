@@ -26,11 +26,12 @@ while (True) {
     sim.getAll();
     sim.setSpringConstants(1000 * rand()); // set all spring constants to 1000
     sim.setAll();
+
     if (sim.time() > 20.0) {
         sim.stop();
         break;
     } else {
-    sim.resume();
+        sim.resume();
     }
 }
 ````   

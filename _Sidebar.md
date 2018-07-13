@@ -24,4 +24,5 @@
     * [**Using CMake or Visual Studio**](https://github.com/ja3067/Loch/wiki/Using-CMake-or-Visual-Studio)
     * [**Tutorial 1: Creating a Bouncing Cube**](https://github.com/ja3067/Loch/wiki/Tutorial-1:-Bouncing-Cube)
     * [**Tutorial 2: Dynamic Creation and Deletion**](https://github.com/ja3067/Loch/wiki/Tutorial-2:-Dynamic-Creation-and-Deletion)
-    * [**Tutorial 3: Simulating a bouncing tetrahedron**](https://github.com/ja3067/Loch/wiki/Tutorial-2:-Simulating-a-bouncing-tetrahedron)
+    * [**Tutorial 3: Constraints**](https://github.com/ja3067/Loch/wiki/Tutorial-3:-Constraints)
+    * [**Tutorial 4: Simulating a bouncing tetrahedron**](https://github.com/ja3067/Loch/wiki/Tutorial-4:-Simulating-a-bouncing-tetrahedron)

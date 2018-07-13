@@ -1,6 +1,6 @@
 ## Containers
 
-Containers the basis for a large number of performance optimizations in the library. Like getAll/setAll, they support get and set operations which are much more performant than individual get/set(Mass *) calls.
+Containers are the basis for a large number of performance optimizations in the library. Like getAll/setAll, they support get and set operations which are much more performant than individual get/set(Mass *) calls. Internally, containers copy their data to and from the GPU in a single unit, avoiding overhead involved in CPU to GPU communication.
 
 ### Container * sim.createContainer()
 

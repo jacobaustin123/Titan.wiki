@@ -19,15 +19,19 @@ Pauses the simulation at a given time, allowing the user to perform get and set 
 #### **Sample Code**
 
 ```C++
-double runtime = 20.0
-sim.start(runtime); // run for 20 seconds
+sim.start(); // run indefinitely
 
 while (True) {
     sim.pause(sim.time() + 1.0); // CPU hangs
     sim.getAll();
     sim.setSpringConstants(1000 * rand()); // set all spring constants to 1000
     sim.setAll();
+    if (sim.time() > 20.0) {
+        sim.stop();
+        break;
+    } else {
     sim.resume();
+    }
 }
 ````   
     

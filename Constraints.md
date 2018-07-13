@@ -33,3 +33,15 @@ The CONSTRAINT_TYPE is an enum which specifies the types of constraints which ar
 * CONTACT_PLANE: a contact constraint which forces the mass to stay in a half space specified by a normal vector and offset (same as the global Plane, ax + by + cz = d). 
 * BALL: a contact constraint which forces the mass to stay in the outside of a ball with specified center vector and radius. 
 * DIRECTION: a constraint which forces the mass to stay in a given line specified by a tangent vector. The double here functions as a coefficient of friction.
+
+## Example
+
+This example adds several global constraints to the simulation, and then constraints one of the masses to lie in a given plane.
+
+```C++
+Mass * m1 = sim.createMass(Vec(0, 0, 1));
+sim.createPlane(Vec(0, 0, 1), -1); // plane z = -1
+sim.createBall(Vec(0, 0, 2), 4); // ball centered at (0, 0, 2) with radius 4.
+
+m1 -> addConstraint(CONSTRAINT_PLANE, Vec(0, 1, 1), 0); // constraint plane with normal (0, 1, 1) and no friction applied
+```

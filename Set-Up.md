@@ -57,7 +57,7 @@ To build the library, you can either use CMake from the GUI or command line, or 
 
 #### Using CMake:
 
-To use CMake without an IDE, run one of the following, depending on whether you want to build the graphics capability. This may require administrative privileges. The CMake step can also be performed using the CMake GUI version by specifying the CMAKE_TOOLCHAIN_FILE explicitly in the CMake GUI instead of as a command-line argument.
+To use CMake without an IDE, run one of the following, depending on whether you want to build the graphics capability. _This may require administrative privileges._ The CMake step can also be performed using the CMake GUI version by specifying the CMAKE_TOOLCHAIN_FILE explicitly in the CMake GUI instead of as a command-line argument.
 
 __To enable graphics:__
 

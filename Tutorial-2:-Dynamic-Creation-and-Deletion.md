@@ -7,7 +7,7 @@ In this tutorial, we will create and delete cubes dynamically throughout the run
 See the first tutorial for the full project setup. As before, include the Loch simulation header to access the library methods.
 
 ```C++
-#import <Loch/sim.h>
+#include <Loch/sim.h>
 ```
 
 ### Setting up the simulation
@@ -50,7 +50,7 @@ This program is easy to write, but runs a rather complicated simulation. After s
 The full program now looks like this:
 
 ```C++
-#import <Loch/sim.h>
+#include <Loch/sim.h>
 
 int main() {
     Simulation sim; // create the basic simulation object.

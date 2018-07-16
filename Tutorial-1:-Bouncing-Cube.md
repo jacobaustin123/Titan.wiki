@@ -33,23 +33,23 @@ Then we add springs connecting the masses at the corners.
 
 ```C++
     Spring * s1 = sim.createSpring(m1, m2);
-    Spring * s1 = sim.createSpring(m2, m3);
-    Spring * s1 = sim.createSpring(m3, m4);
-    Spring * s1 = sim.createSpring(m4, m1);
+    Spring * s2 = sim.createSpring(m2, m3);
+    Spring * s3 = sim.createSpring(m3, m4);
+    Spring * s4 = sim.createSpring(m4, m1);
 
-    Spring * s1 = sim.createSpring(m1, m5);
-    Spring * s1 = sim.createSpring(m5, m8);
-    Spring * s1 = sim.createSpring(m8, m4);
+    Spring * s5 = sim.createSpring(m1, m5);
+    Spring * s6 = sim.createSpring(m5, m8);
+    Spring * s7 = sim.createSpring(m8, m4);
 
-    Spring * s1 = sim.createSpring(m8, m7);
-    Spring * s1 = sim.createSpring(m5, m6);
+    Spring * s8 = sim.createSpring(m8, m7);
+    Spring * s9 = sim.createSpring(m5, m6);
 
-    Spring * s1 = sim.createSpring(m2, m6);
-    Spring * s1 = sim.createSpring(m6, m7);
-    Spring * s1 = sim.createSpring(m3, m7);
+    Spring * s10 = sim.createSpring(m2, m6);
+    Spring * s11 = sim.createSpring(m6, m7);
+    Spring * s12 = sim.createSpring(m3, m7);
 ```
 
-As expected, we have added 11 springs, one for each side of the cube. The library also includes a createCube function, which more or less performs this computation for you (with a fully connected spring).
+As expected, we have added 12 springs, one for each side of the cube. The library also includes a createCube function, which more or less performs this computation for you (with a fully connected spring).
 
 ### Adding a plane constraint
 
@@ -74,7 +74,7 @@ The simulation runs asynchronously, so the user can continue to run commands whi
 The full program now looks like this:
 
 ```C++
-#import <Loch/sim.h>
+#include <Loch/sim.h>
 
 int main() {
     Simulation sim; // create the basic simulation object.
@@ -88,20 +88,20 @@ int main() {
     Mass * m8 = sim.createMass(Vec(0, 1, 1);
 
     Spring * s1 = sim.createSpring(m1, m2);
-    Spring * s1 = sim.createSpring(m2, m3);
-    Spring * s1 = sim.createSpring(m3, m4);
-    Spring * s1 = sim.createSpring(m4, m1);
+    Spring * s2 = sim.createSpring(m2, m3);
+    Spring * s3 = sim.createSpring(m3, m4);
+    Spring * s4 = sim.createSpring(m4, m1);
 
-    Spring * s1 = sim.createSpring(m1, m5);
-    Spring * s1 = sim.createSpring(m5, m8);
-    Spring * s1 = sim.createSpring(m8, m4);
+    Spring * s5 = sim.createSpring(m1, m5);
+    Spring * s6 = sim.createSpring(m5, m8);
+    Spring * s7 = sim.createSpring(m8, m4);
 
-    Spring * s1 = sim.createSpring(m8, m7);
-    Spring * s1 = sim.createSpring(m5, m6);
+    Spring * s8 = sim.createSpring(m8, m7);
+    Spring * s9 = sim.createSpring(m5, m6);
 
-    Spring * s1 = sim.createSpring(m2, m6);
-    Spring * s1 = sim.createSpring(m6, m7);
-    Spring * s1 = sim.createSpring(m3, m7);
+    Spring * s10 = sim.createSpring(m2, m6);
+    Spring * s11 = sim.createSpring(m6, m7);
+    Spring * s12 = sim.createSpring(m3, m7);
 
     sim.createPlane(Vec(0, 0, 1), 0); // our plane has a unit normal in the z-direction, with 0 offset.
 
@@ -113,7 +113,7 @@ int main() {
 The same thing can be achieved more or less with the built in sim.createCube(const Vec & center, const Vec & sides) method, i.e.
 
 ```C++
-#import <Loch/sim.h>
+#include <Loch/sim.h>
 
 int main() {
     sim.createCube(Vec(0, 0, 10), Vec(2, 2, 2));

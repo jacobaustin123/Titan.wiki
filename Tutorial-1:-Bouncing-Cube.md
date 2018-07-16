@@ -9,7 +9,7 @@ All of the library headers can be found in <Loch/sim.h>, which is exported to a 
 To start:
 
 ```C++
-#include <Loch/sim.h>
+#import <Loch/sim.h>
 ```
 
 ### Setting up the cube
@@ -113,7 +113,7 @@ int main() {
 The same thing can be achieved more or less with the built in sim.createCube(const Vec & center, const Vec & sides) method, i.e.
 
 ```C++
-#include <Loch/sim.h>
+#import <Loch/sim.h>
 
 int main() {
     sim.createCube(Vec(0, 0, 10), Vec(2, 2, 2));

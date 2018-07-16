@@ -13,7 +13,7 @@ else()
 endif()
 ```
 
-Note that, when using the master branch, any project you compile with Windows using the graphics option will have to reference the vcpkg directory, i.e. it will need to be built using
+Note that, when using the master branch, any project you compile with Windows using the graphics version (default) will have to reference the vcpkg directory, i.e. it will need to be built using
 
 ```
 cmake -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake

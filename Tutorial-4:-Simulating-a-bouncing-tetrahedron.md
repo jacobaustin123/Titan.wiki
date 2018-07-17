@@ -129,7 +129,7 @@ sim.start; //Starts the simulation
 **11. Compile and run**  
 Once the code is finished, the user may choose to compile the graphics or non graphics branch of the project and run the output executable manually. 
 
-** Result
+**Result**
 
 
 <img src="https://i.imgur.com/AF9i450.gif" width="400" height="400">

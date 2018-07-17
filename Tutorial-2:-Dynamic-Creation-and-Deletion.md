@@ -82,3 +82,10 @@ int main() {
 ```
 
 Try compiling and running this. 
+
+**Result** 
+
+<img src="https://i.imgur.com/TjDqWeo.mp4" width="400" height="400">
+
+
+

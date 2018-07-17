@@ -131,4 +131,5 @@ Once the code is finished, the user may choose to compile the graphics or non gr
 
 ** Result
 
-[Imgur](https://i.imgur.com/AF9i450.gifv)
+
+<img src="https://i.imgur.com/AF9i450.gifv" width="400" height="400">

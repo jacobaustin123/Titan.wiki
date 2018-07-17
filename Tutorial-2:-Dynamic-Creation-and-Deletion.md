@@ -85,7 +85,7 @@ Try compiling and running this.
 
 **Result** 
 
-<img src="https://i.imgur.com/TjDqWeo.gif" width="400" height="400">
+<img src="[img]https://i.imgur.com/TjDqWeo.mp4[/gif]" width="400" height="400">
 
 
 

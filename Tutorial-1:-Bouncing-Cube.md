@@ -9,7 +9,7 @@ All of the library headers can be found in <Loch/sim.h>, which is exported to a 
 To start:
 
 ```C++
-#import <Loch/sim.h>
+#include <Loch/sim.h>
 ```
 
 ### Setting up the cube

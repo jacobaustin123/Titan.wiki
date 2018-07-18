@@ -19,14 +19,14 @@ We create the cube by adding individual masses. They are positioned at the corne
 ```C++
 int main() {
     Simulation sim; // create the basic simulation object.
-    Mass * m1 = sim.createMass(Vec(0, 0, 0));
-    Mass * m2 = sim.createMass(Vec(1, 0, 0));
-    Mass * m3 = sim.createMass(Vec(1, 1, 0));
-    Mass * m4 = sim.createMass(Vec(0, 1, 0));
-    Mass * m5 = sim.createMass(Vec(0, 0, 1));
-    Mass * m6 = sim.createMass(Vec(1, 0, 1));
-    Mass * m7 = sim.createMass(Vec(1, 1, 1));
-    Mass * m8 = sim.createMass(Vec(0, 1, 1));
+    Mass * m1 = sim.createMass(Vec(0, 0, 1));
+    Mass * m2 = sim.createMass(Vec(1, 0, 1));
+    Mass * m3 = sim.createMass(Vec(1, 1, 1));
+    Mass * m4 = sim.createMass(Vec(0, 1, 1));
+    Mass * m5 = sim.createMass(Vec(0, 0, 2));
+    Mass * m6 = sim.createMass(Vec(1, 0, 2));
+    Mass * m7 = sim.createMass(Vec(1, 1, 2));
+    Mass * m8 = sim.createMass(Vec(0, 1, 2));
 ```
 
 Then we add springs connecting the masses at the corners.
@@ -78,14 +78,14 @@ The full program now looks like this:
 
 int main() {
     Simulation sim; // create the basic simulation object.
-    Mass * m1 = sim.createMass(Vec(0, 0, 0));
-    Mass * m2 = sim.createMass(Vec(1, 0, 0));
-    Mass * m3 = sim.createMass(Vec(1, 1, 0));
-    Mass * m4 = sim.createMass(Vec(0, 1, 0));
-    Mass * m5 = sim.createMass(Vec(0, 0, 1));
-    Mass * m6 = sim.createMass(Vec(1, 0, 1));
-    Mass * m7 = sim.createMass(Vec(1, 1, 1));
-    Mass * m8 = sim.createMass(Vec(0, 1, 1));
+    Mass * m1 = sim.createMass(Vec(0, 0, 1));
+    Mass * m2 = sim.createMass(Vec(1, 0, 1));
+    Mass * m3 = sim.createMass(Vec(1, 1, 1));
+    Mass * m4 = sim.createMass(Vec(0, 1, 1));
+    Mass * m5 = sim.createMass(Vec(0, 0, 2));
+    Mass * m6 = sim.createMass(Vec(1, 0, 2));
+    Mass * m7 = sim.createMass(Vec(1, 1, 2));
+    Mass * m8 = sim.createMass(Vec(0, 1, 2));
 
     Spring * s1 = sim.createSpring(m1, m2);
     Spring * s2 = sim.createSpring(m2, m3);

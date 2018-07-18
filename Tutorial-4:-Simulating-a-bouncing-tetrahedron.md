@@ -1,37 +1,35 @@
-## **Learning Goals** 
-* Include PLoch in a project 
-* Create masses and set up properties 
-* Create springs
- and set up properties 
-* Create a plane contact (ground plane)
-* Set up a simulation runtime 
-* Run a simulation 
+## Goals:
 
-## **Requirements**
-* CLion (recommended IDE)
-* Loch ([set-up](https://github.com/ja3067/Loch/wiki/Set-Up)) 
+In this tutorial, you will build a spring-connected tetrahedron and simulate its interaction with a contact plane.
 
-## **Raw Files** 
-* main.cpp 
-* CMakeLists.txt ([link](https://github.com/ja3067/Loch/blob/master/CMakeLists.txt)) 
+### Setup
 
-## **Step-by-step procedure** 
 The user should start by creating a ```main.cpp``` file for our code. This file will include the main user code and call Loch to start set up and begin the simulation.
 
-**1. Start a c++ project**
+**1. Start a C++ project**
 
 First we need to start by creating a ```main.cpp``` file for our code. This file will include the main user code and call Loch functions to set up the simulation and run it.
 
-**2. Write CMake list file**
-Linking to Loch is handled through CMake. 
+**2. Write CMakeList.txt file**
 
-***Temporary method (packaging is a work in progress)
-Each of Loch's dependencies/externals needs to be included individually. The following cmakelist file ([link](https://github.com/ja3067/Loch/blob/master/CMakeLists.txt)) contains a working example of what should be included/linked in the project as well as how to set up the graphics and non-graphics branches and executables.
+If you are using CLion, it will generate a CMakeList.txt file for you. If so, just add the lines:
 
+```CMake
+find_package(Loch CONFIG REQUIRED)
+if (Loch_FOUND)
+    message(STATUS "Loch FOUND")
+    include_directories(${Loch_INCLUDE_DIRS})
+    link_libraries(${Loch_LIBRARIES})
+else()
+    message(STATUS "LOCH NOT FOUND")
+endif()
+```
+
+Linking to Loch is handled through CMake. If you are using Visual Studio, see the instructions under the tutorials header in the wiki. You will need to include the headers for the Loch library and link the Loch.lib/.a static library.
 
 **3. Include standard header files**
 
-Next we will include some standard c++ header files that are needed to run the code and compute the coordinate of the tetrahedron's vertices. 
+Next we will include some standard C++ header files that are needed to run the code and compute the coordinate of the tetrahedron's vertices. 
 
 Do this by adding the following lines of code at the beggining of your main.cpp file:
 ```c++
@@ -44,9 +42,8 @@ Do this by adding the following lines of code at the beggining of your main.cpp 
 Once Loch has been included and linked to using CMake, and the standard headers have been added to ```main.cpp``` it is time to include the actual Loch library. This will enable your code to recognise Loch functions and run the simulation. Include Loch by adding the folling line of code after the header files:
 
 ``` c++
-#include "sim.h" //includes Loch (temporary header file name)
+#include "Loch/sim.h" // includes Loch 
 ``` 
-
 
 **5. Compute the tetrahedron properties**
 
@@ -60,12 +57,13 @@ double D = sqrt(pow((L/2),2) + pow(R,2)); // Base triangle hypotenuse lenght
 double H = sqrt(pow(L,2) - pow(D,2)); // Tetrahedron height
 ```
 
-**6. Create masses for each of the trahedron's vertices**
+**6. Create masses for each of the tetrahedron's vertices**
 
-Once you have found the properties of the tetrahedron you may begin to define the simulation environment and recreate it by creating a mass at the coordinate of each of its vertices. Note: In order to create an interesting simulation we will create the masses at a certain height above the ground (which we will later specify to be at z=0) and will slightly shift one of them (observe how m4's x-coordinate is not 0) to introduce asimmetry in the simulation and obtain an interesting motion. 
+Once you have found the properties of the tetrahedron you may begin to define the simulation environment and recreate it by creating a mass at the coordinate of each of its vertices. Note: In order to create an interesting simulation we will create the masses at a certain height above the ground (which we will later specify to be at z=0) and will slightly shift one of them (observe how m4's x-coordinate is not 0) to introduce asymmetry in the simulation and obtain an interesting motion. 
 
 Creating the tetrahedron's masses will involve using Loch code for the first time, specifically the ```createMass()``` function. This function takes a Vector defining the mass' position as its input and defaults every other mass property (mass, velocity, accelertaion,...). Create the tetrahedron's 4 vertex masses by adding the following lines of code: 
-``` c++
+
+``` C++
 // Create Masses 
 Mass * m1 = sim.createMass(Vec(L /2 , -R , 10));
 Mass * m2 = sim.createMass(Vec(-L/2, -R, 10));
@@ -121,15 +119,14 @@ Having finished setting all of the simulation elements, the user may choose to s
 The simulation may be scheduled and first run by adding the following lines of code:
 
 ```c++
-//Run Simulation
-double runtime = 20; // Simulation will stop afer 20s
-sim.start; //Starts the simulation
+// run Simulation
+sim.start(); //Starts the simulation
 ```
 
 **11. Compile and run**  
+
 Once the code is finished, the user may choose to compile the graphics or non graphics branch of the project and run the output executable manually. 
 
 **Result**
-
 
 <img src="https://i.imgur.com/AF9i450.gif" width="400" height="400">

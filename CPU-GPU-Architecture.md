@@ -5,6 +5,6 @@ The following diagram shows a comprehensive view of the model:
 
 
 In particular Loch code runs and interfaces 3 concurrent computation processes, 2 within the CPU and 1 within the GPU.
-These are the **CPU user thread**, **CPU Kernel thread** and **GPU** processes. For more information about these individual processes and their design, check out the [**CPU**](https://github.com/ja3067/Loch/wiki/CPU)and [**GPU**](https://github.com/ja3067/Loch/wiki/GPU) sections.
+These are the **CPU user thread**, **CPU kernel thread** and **GPU** processes. For more information about these individual processes and their design, check out the [**CPU**](https://github.com/ja3067/Loch/wiki/CPU)and [**GPU**](https://github.com/ja3067/Loch/wiki/GPU) sections.
   
 

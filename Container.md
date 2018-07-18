@@ -1,4 +1,4 @@
-# Description
+## Description
 
 The container class holds masses and springs, and is subclassed by a variety of utility containers. The container has several utility functions which are useful, and enables efficient getting and setting of values to/from the GPU.
 

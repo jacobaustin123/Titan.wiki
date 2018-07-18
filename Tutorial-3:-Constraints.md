@@ -91,3 +91,6 @@ int main() {
 ```
 
 Try compiling and running this!
+
+##**Result**
+<img src="https://imgur.com/a/QALKrc2.gif" width="400" height="400">

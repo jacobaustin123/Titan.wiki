@@ -92,5 +92,5 @@ int main() {
 
 Try compiling and running this!
 
-##**Result**
+### **Result**
 <img src="https://i.imgur.com/i8MElMy.gif" width="400" height="400">

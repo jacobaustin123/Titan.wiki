@@ -1,4 +1,4 @@
-### Goals
+## Goals
 
 Now that the library is installed, you can begin setting up your first project. We will be building a simple cube simulation with a global plane constraint (causing it to bounce).
 

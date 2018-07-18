@@ -113,7 +113,7 @@ int main() {
 The same thing can be achieved more or less with the built in sim.createCube(const Vec & center, const Vec & sides) method, i.e.
 
 ```C++
-#import <Loch/sim.h>
+#include <Loch/sim.h>
 
 int main() {
     sim.createCube(Vec(0, 0, 10), Vec(2, 2, 2));

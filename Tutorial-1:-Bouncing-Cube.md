@@ -122,5 +122,5 @@ int main() {
 }
 ```
 ### Result 
-<[img]https://i.imgur.com/alyIHfn.gif" width="400" height="400">
+<https://i.imgur.com/alyIHfn.gif" width="400" height="400">
 

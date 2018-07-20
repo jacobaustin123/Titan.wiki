@@ -123,5 +123,6 @@ int main() {
 ```
 
 **Result** 
+
 <img src="https://i.imgur.com/alyIHfn.gif" width="400" height="400">
 

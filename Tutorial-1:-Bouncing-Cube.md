@@ -121,4 +121,6 @@ int main() {
     sim.start(10);
 }
 ```
+### Result 
+![A test image]([img]https://i.imgur.com/No6mx5i.png[/img])
 

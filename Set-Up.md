@@ -2,7 +2,7 @@
 
 * Install Microsoft Visual Studio 2015 _(Visual Studio 2017 does not work with CUDA, currently)_
 * Install the NVIDIA CUDA Toolkit
-* (Optional) Install graphics dependencies using vcpkg
+* Install vcpkg and add the portfile
 * Build and install the library
  
 ## Step-by-Step installation process
@@ -17,11 +17,19 @@ Note: do not download VS 2017, there are several incompatibilities with CUDA and
 
 Download the NVIDIA CUDA Toolkit from the provided [link](https://developer.nvidia.com/cuda-downloads) and follow the quick install instructions. If the installation fails, try again using the advanced installation tab and unchecking Visual Studio Integration. This is a known CUDA big caused by incompatibilities with some Visual Studio versions.
 
-### 3. (Optional) Install graphics dependencies
+### 3. Download the library
 
-_Note: this step can be skipped if the user only intends to use the library without graphics functionality. Simply skip to the "Building the Library" section below_
+The library does not provided any binaries in the repository, but they can be built using CMake and vcpkg. To do so,
 
-The library optionally supports graphics rendering of the mass spring simulation using OpenGL, with utilities provided by the GLM, GLEW, and GLFW libraries. These libraries can be installed in any fashion, but the Microsoft vcpkg package manager provides a convenient method. To use vcpkg,
+* Navigate to a directory on your computer where you want the library to be stored. Then run the git clone command to download the repository to a "Loch" folder using:
+
+```
+git clone https://github.com/ja3067/Loch.git
+```
+
+### 4. Install vcpkg and dependencies
+
+We will be using the vcpkg utility to handle dependencies for this project. The library optionally supports graphics rendering of the mass spring simulation using OpenGL, with utilities provided by the GLM, GLEW, and GLFW libraries. These libraries can be installed in any fashion, but the Microsoft vcpkg package manager provides a convenient method. To use vcpkg,
 
 1. Go to the vcpkg [GitHub](https://github.com/Microsoft/vcpkg) and clone the repository into your user account (ideally in C:/vcpkg) using the following:
 
@@ -36,58 +44,23 @@ git clone https://github.com/Microsoft/vcpkg.git
 cd vcpkg
 ./bootstrap-vcpkg.bat
 ./vcpkg integrate install
-./vcpkg --triplet x64-windows install glfw3 GLEW glm
 ```
 
-This will download and install all the necessary dependencies into the vcpkg install folder.
-
-### 4. Download the library
-
-The library does not provided any binaries in the repository, and they must be built and installed using CMake. To do so,
-
-* Navigate to a directory on your computer where you want the library to be stored. Then run the git clone command to download the repository to a "Loch" folder using:
+The last command will output a path to the vcpkg cmake file which you will need to include in future projects to use the Loch library. Copy this somewhere. Then navigate to the Loch download from step 3 and copy the vcpkg/loch folder to vcpkg/ports. Then zip the entire Loch directory and copy it to vcpkg/downloads/Loch.zip (you may need to create the downloads folder). Then from the vcpkg directory run:
 
 ```
-git clone https://github.com/ja3067/Loch.git
+./vcpkg install --triplet x64-windows loch
 ```
 
-### 5. Build the library
-
-To build the library, you can either use CMake from the GUI or command line, or using the CLion or Visual Studio IDEs. 
-
-#### Using CMake:
-
-To use CMake without an IDE, run one of the following, depending on whether you want to build the graphics capability. _This may require administrative privileges._ The CMake step can also be performed using the CMake GUI version by specifying the CMAKE_TOOLCHAIN_FILE explicitly in the CMake GUI instead of as a command-line argument.
-
-__To enable graphics:__
-
-```
-mkdir build
-cd build
-cmake .. -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake # this should be the path to your vcpkg installation
-make install
-```
-
-__Without graphics:__
-
-```
-mkdir build
-cd build
-cmake .. -DNOGRAPHICS
-make install
-```
-
-This may take a few minutes. This will build the library and copy the relevant files to a central directory on your computer (on Windows, this is C:/Program Files/Loch, on Mac and Linux /usr/local/include/Loch). Now you can include it in other projects.
+This will download and install all the necessary dependencies into the vcpkg install folder. Everything is now installed, and you can use it to build a simple project. See the [next](https://github.com/ja3067/Loch/wiki/Creating-a-New-Project) page. 
 
 #### Using CLion
 
 To build and run with CLion, several settings changes need to be made.
 
-1. First, in Settings/Build, Execution, Deployment/CMake, make sure CMake Options is set to "-DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake" (i.e. the path to the vcpkg folder, no quotes). Note: If you have vcpkg installed in a different directory, use that path instead.
+1. First, in Settings/Build, Execution, Deployment/CMake, make sure CMake Options is set to "-DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake" (i.e. the path to the vcpkg folder, no quotes). Note: If you have vcpkg installed in a different directory, use that path instead. This is the path you saved earlier in the process.
 
 2. Make sure the compiler in Settings/Build, Execution, Deployment/Toolchains is set to Visual Studio 2015 or 2017 (14.0), and the architecture is set to 64-bit (amd64 on Windows).
-
-Next, open the Loch project in CLion. **Make sure to open CLion as an administrator when you build the library. Windows requires admin privileges to install the library in the Program Files directory**. Once CMake has finished building, click Run/Install to build and install the library for future use.
 
 * Note that there is a bug in CLion with CUDA support that causes it to run the wrong executable - if CLion is unable to run an executable, manually run the executables in the project directory.
 
@@ -108,6 +81,8 @@ cmake ..
 make install
 ```
 
+or install vcpkg, copy the loch directory into the ports folder, copy the zip, and run ```./vcpkg install loch```.
+
 ## Mac OS Installation:
 
 Mac OS installation is virtually identical.
@@ -120,6 +95,8 @@ mkdir build
 cmake ..
 make install
 ```
+
+Mac OS graphics are currently experimental, and may not work. Use with Mac OS is not currently recommended since few if any Apple computers have Nvidia graphics cards.
 
 ## Testing your installation:
 

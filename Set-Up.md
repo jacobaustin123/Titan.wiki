@@ -83,6 +83,16 @@ To use Visual Studio, please see the requirements in the [Using CMake or Visual 
 
 If this fails, change env.VCPKG_DIR to the actual path to the vcpkg directory.
 
+### Uninstalling
+
+To remove the loch library, simply run
+
+```
+./vcpkg remove loch --triplet x64-windows
+```
+
+It can be reinstalled at any time using ```./vcpkg install loch --triplet x64-windows```. If you want to repeat this process with a new build of the Loch library, you will need not only to remove the vcpkg installation, but also delete the decompressed source code in vcpkg/buildtrees/loch. Then recopy the zip and reinstall.
+
 ## Linux Installation:
 
 Linux installation is much simpler. Simply run

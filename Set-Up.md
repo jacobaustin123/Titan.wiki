@@ -31,7 +31,7 @@ git clone https://github.com/ja3067/Loch.git
 
 We will be using the vcpkg utility to handle dependencies for this project. The library optionally supports graphics rendering of the mass spring simulation using OpenGL, with utilities provided by the GLM, GLEW, and GLFW libraries. These libraries can be installed in any fashion, but the Microsoft vcpkg package manager provides a convenient method. To use vcpkg,
 
-1. Go to the vcpkg [GitHub](https://github.com/Microsoft/vcpkg) and clone the repository into your user account (ideally in C:/vcpkg) using the following:
+1. Go to the vcpkg [GitHub](https://github.com/Microsoft/vcpkg) and clone the repository into your user account (ideally in C:/vcpkg or C:/Users/.../Documents) using the following:
 
 ``` 
 cd C:/
@@ -66,7 +66,22 @@ To build and run with CLion, several settings changes need to be made.
 
 #### Using Visual Studio
 
-To use Visual Studio, please see the requirements in the [Using CMake or Visual Studio page](https://github.com/ja3067/Loch/wiki/Using-CMake-or-Visual-Studio). You must either open the Loch project as a CMake project in Visual Studio (only supported in the 2017 IDE) or manually specify dependencies on your computer (namely OpenGL, GLFW, GLM, GLEW, and CUDA). You will need to specify include directories and library locations.
+To use Visual Studio, please see the requirements in the [Using CMake or Visual Studio page](https://github.com/ja3067/Loch/wiki/Using-CMake-or-Visual-Studio). It is recommended to use Visual Studio 2017 with CMake support, opening your project as a CMake project. In Visual Studio, go to CMake/CMake Settings and generate a cmake settings JSON file for your project. In this file, under the x64-debug and x64-release targets, add the variables section of the following example. 
+
+```json
+{
+      "name": "x64-Release",
+      ...,
+      "variables": [
+             {
+               "name": "CMAKE_TOOLCHAIN_FILE",
+               "value": "${env.VCPKG_DIR}"
+             }
+     ]
+}
+```
+
+If this fails, change env.VCPKG_DIR to the actual path to the vcpkg directory.
 
 ## Linux Installation:
 

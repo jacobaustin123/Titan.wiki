@@ -106,7 +106,8 @@ int main() {
     sim.createPlane(Vec(0, 0, 1), 0); // our plane has a unit normal in the z-direction, with 0 offset.
 
     double runtime = 10.0;
-    sim.start(runtime);
+    sim.setBreakpoint(10.0);
+    sim.start();
 }
 ```
 
@@ -118,7 +119,8 @@ The same thing can be achieved more or less with the built in sim.createCube(con
 int main() {
     sim.createCube(Vec(0, 0, 10), Vec(2, 2, 2));
     sim.createPlane(Vec(0, 0, 1), 0);
-    sim.start(10);
+    sim.setBreakpoint(10.0);
+    sim.start();
 }
 ```
 

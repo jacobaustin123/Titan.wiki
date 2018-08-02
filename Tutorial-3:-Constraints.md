@@ -26,7 +26,6 @@ Next, we can add constraints to a few masses in the lattice, which we can access
 
 l1 -> masses[0] -> addConstraint(CONSTRAINT_PLANE, Vec(0, 0, 1), 0);
 l1 -> masses[20] -> addConstraint(DIRECTION, Vec(0, 1, 1), 0);
-l1 -> masses[30] -> fix(); // fix a mass, so it can't move.
 l1 -> masses[10] -> setDrag(100); // add drag to the mass with drag coefficient C equal to 100.
 ```
 
@@ -65,7 +64,6 @@ int main() {
 
     l1 -> masses[0] -> addConstraint(CONSTRAINT_PLANE, Vec(0, 0, 1), 0);
     l1 -> masses[20] -> addConstraint(DIRECTION, Vec(0, 1, 1), 0);
-    l1 -> masses[30] -> fix(); // fix a mass, so it can't move.
     l1 -> masses[0] -> setDrag(100); // add drag to the mass with drag coefficient C equal to 100.
 
     sim.start();

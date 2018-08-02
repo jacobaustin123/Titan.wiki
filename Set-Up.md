@@ -9,9 +9,9 @@
 
 ### 1. Install Microsoft Visual Studio 2015
 
-Download Microsoft Visual Studio 2015 from the provided [link](https://msdn.microsoft.com/en-us/library/e2h7fzkw.aspx) and follow the installer instructions to install the Visual C++ compiler and v140 toolkit. You do not need to install the Visual Studio IDE or any other tools. 
+Download Microsoft Visual Studio Community 2015 (with Update 3) from the provided [link](https://msdn.microsoft.com/en-us/library/e2h7fzkw.aspx) and follow the installer instructions to install the Visual C++ compiler and v140 toolkit. You do not need to install the Visual Studio IDE or any other tools (only Visual C++ tools). You may need to subscribe for free to My Visual Studio to access older versions.
 
-Note: do not download VS 2017, there are several incompatibilities with CUDA and only VS 2015 is guaranteed to work. You may need a free Microsoft Developer account to download VS 2015. We are working to resolve this issue, but VS 2015 is the only stable release which is guaranteed to be compatible with CUDA.
+Note: do not download VS 2017, there are several incompatibilities with CUDA and only Visual Studio 2015 is guaranteed to work. You may need a free Microsoft Developer account to download VS 2015. We are working to resolve this issue, but VS 2015 is the only stable release which is guaranteed to be compatible with CUDA.
 
 ### 2. Install NVIDIA CUDA
 
@@ -46,7 +46,7 @@ cd vcpkg
 ./vcpkg integrate install
 ```
 
-The last command will output a path to the vcpkg cmake file which you will need to include in future projects to use the Loch library. Copy this somewhere. Then navigate to the Loch download from step 3 and copy the vcpkg/loch folder to vcpkg/ports. Then zip the entire Loch directory and copy it to vcpkg/downloads/Loch.zip (you may need to create the downloads folder). Then from the vcpkg directory run:
+The last command will output a path to the vcpkg cmake file which you will need to include in future projects to use the Loch library. Copy this somewhere. Then navigate to the Loch download from step 3 and copy the Loch/vcpkg/loch folder to vcpkg/ports. Then zip the entire Loch directory and copy it to vcpkg/downloads/Loch.zip (you may need to create the downloads folder). Then from the vcpkg directory run:
 
 ```
 ./vcpkg install --triplet x64-windows loch

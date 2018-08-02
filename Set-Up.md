@@ -125,7 +125,7 @@ Mac OS graphics are currently experimental, and may not work. Use with Mac OS is
 
 ## Testing your installation:
 
-The library comes with several tests which demonstrate basic aspects of the program. To run the tests, navigate to Loch/tests and run 
+The library comes with several tests which demonstrate basic aspects of the program. To run the tests on Linux or Mac, navigate to Loch/tests and run 
 
 ```
 mkdir build
@@ -138,4 +138,6 @@ make
 ./test2
 ```
 
-Both tests should display a bouncing ball which should close after 10 seconds (if graphics are enabled). These two tests are designed to test the CUDA integration and the integrity of the installation. Now you are ready to include the library in your own project. To do this, see the Tutorials section.
+Both tests should display a bouncing ball which should close after 10 seconds (if graphics are enabled). These two tests are designed to test the CUDA integration and the integrity of the installation. Now you are ready to include the library in your own project. To do this, see the Tutorials section. 
+
+To run these on windows, open the tests/test1 or tests/test2 directories in CLion or some other IDE which supports CMake (Visual Studio 2017 should work for this) and build and run the projects.

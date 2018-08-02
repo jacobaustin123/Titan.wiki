@@ -42,7 +42,7 @@ Do this by adding the following lines of code at the beggining of your main.cpp 
 Once Loch has been included and linked to using CMake, and the standard headers have been added to ```main.cpp``` it is time to include the actual Loch library. This will enable your code to recognise Loch functions and run the simulation. Include Loch by adding the folling line of code after the header files:
 
 ``` c++
-#include "Loch/sim.h" // includes Loch 
+#include <Loch/sim.h> // includes Loch 
 ``` 
 
 **5. Compute the tetrahedron properties**
@@ -98,7 +98,7 @@ The spring properties and simulation time resolution can be changed by adding th
 //Set Properties
 sim.defaultRestLength(); //Set the springs' rest length to the initial distance between masses
 sim.setSpringConstant(10000); // Spring constant [N/m]
-sim.setMassDeltaT(0.0001); //Simulation Time resolution [s]
+sim.setDeltaT(0.0001); //Simulation Time resolution [s]
 ```
 
 **9. Create a ground contact to simulate the ground plane**
@@ -108,18 +108,19 @@ After fully defining the simulation object, that is, the tetrahedron, the user m
 Said ground plane can be defined by adding the following line of code: 
 ```c++
 //Create a ground contact
-Plane * p = sim.createPlane(Vec(0, 0, 1);
+sim.createPlane(Vec(0, 0, 1);
 ```
 
 Note: Unline constraint elements, which need to be defined and associated to masses, Contacts only need to be defined in order to work.
 
 **10. Set up the simulation runtime** 
-Having finished setting all of the simulation elements, the user may choose to set a duration and start the simulation. A simulation runtime (how long the simulation will run for in virtual time) can be set by creating a runtime double variable. 
+Having finished setting all of the simulation elements, the user may choose to set a duration and start the simulation. A simulation runtime (how long the simulation will run for in virtual time) can be set by setting a breakpoint before or during the run.
 
 The simulation may be scheduled and first run by adding the following lines of code:
 
 ```c++
 // run Simulation
+sim.setBreakpoint(10.0);
 sim.start(); //Starts the simulation
 ```
 

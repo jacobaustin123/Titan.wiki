@@ -59,7 +59,7 @@ int main() {
 
     sim.start();
 
-    while (1) {
+    while (sim.time() < 10.0) {
         sim.pause(sim.time() + 1.0);
 
         sim.createLattice(Vec(cos(sim.time()), sin(sim.time()), 10), Vec(1,1,1));

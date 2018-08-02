@@ -26,7 +26,7 @@ Then we add start the run, and add new cube every second.
 ```C++
     sim.start();
 
-    while (1) {
+    while (sim.time() < 10.0) {
         sim.pause(sim.time() + 1.0);
 
         sim.createLattice(Vec(cos(sim.time()), sin(sim.time()), 10), Vec(1,1,1));
@@ -34,14 +34,11 @@ Then we add start the run, and add new cube every second.
         if (sim.time() > 5.0) {
             sim.deleteContainer(sim.getContainerByIndex(0)); // delete the first created container each iteration, after 5 seconds.
         }
-
-        if (sim.time() > 10.0) {
-            sim.stop();
-            break;
-        } else {
-            sim.resume();
-        }
+        
+        sim.resume(); 
     }
+
+    sim.stop();
 }
 ```
 
@@ -70,14 +67,11 @@ int main() {
         if (sim.time() > 5.0) {
             sim.deleteContainer(sim.getContainerByIndex(0)); // delete the first created container each iteration, after 5 seconds.
         }
-
-        if (sim.time() > 10.0) {
-            sim.stop();
-            break;
-        } else {
-            sim.resume();
-        }
+        
+        sim.resume(); 
     }
+
+    sim.stop();
 }
 ```
 

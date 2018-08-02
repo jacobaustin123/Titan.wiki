@@ -27,7 +27,7 @@ The library does not provided any binaries in the repository, but they can be bu
 git clone https://github.com/ja3067/Loch.git
 ```
 
-### 4. Install vcpkg and dependencies
+### 4. Install vcpkg and the library
 
 We will be using the vcpkg utility to handle dependencies for this project. The library optionally supports graphics rendering of the mass spring simulation using OpenGL, with utilities provided by the GLM, GLEW, and GLFW libraries. These libraries can be installed in any fashion, but the Microsoft vcpkg package manager provides a convenient method. To use vcpkg,
 

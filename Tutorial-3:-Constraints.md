@@ -35,20 +35,17 @@ Then we can start the simulation as usual. During the run, as an example of the 
 ```C++
 sim.start();
 
-    while (1) {
+    while (sim.time() < 10.0) {
         sim.pause(sim.time() + 1.0);
 
         sim.get(l1); // get lattice data from the GPU;
         l1 -> setSpringConstants(10000 * exp(-sim.time() / 3)); // exponential decay of the spring constant
         sim.set(l1); // push the lattice data to the GPU;
 
-        if (sim.time() > 10.0) {
-            sim.stop();
-            break;
-        } else {
-            sim.resume();
-        }
+        sim.resume();
     }
+
+    sim.stop();
 }
 
 ```

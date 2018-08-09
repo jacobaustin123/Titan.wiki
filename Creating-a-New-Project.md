@@ -4,16 +4,10 @@ The Loch library is built using CMake and is intended to be included in a CMake 
 
 ```cmake
 find_package(Loch CONFIG REQUIRED)
-if (Loch_FOUND)
-    message(STATUS "Loch FOUND")
-    target_include_directories(my_target PRIVATE ${Loch_INCLUDE_DIRS})
-    target_link_libraries(my_target PRIVATE ${Loch_LIBRARIES})
-else()
-    message(STATUS "LOCH NOT FOUND")
-endif()
+target_link_libraries(my_target PRIVATE Loch)
 ```
 
-Note that, when using the master branch, any project you compile with Windows using the graphics version (default) will have to reference the vcpkg directory, i.e. it will need to be built using
+where my_target is the name of your target. Note that, when using the master (package) branch, any project you compile with Windows using the graphics version (default) will have to reference the vcpkg directory, i.e. it will need to be built using
 
 ```
 cmake -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake

@@ -27,9 +27,9 @@ Then we add start the run, and add new cube every second.
     sim.start();
 
     while (sim.time() < 10.0) {
-        sim.pause(sim.time() + 1.0);
+        sim.pause(sim.time() + 1.0); // pause at the current time plus 1 second
 
-        sim.createLattice(Vec(cos(sim.time()), sin(sim.time()), 10), Vec(1,1,1));
+        sim.createLattice(Vec(cos(sim.time()), sin(sim.time()), 10), Vec(1,1,1)); // create a lattice at some random position
 
         if (sim.time() > 5.0) {
             sim.deleteContainer(sim.getContainerByIndex(0)); // delete the first created container each iteration, after 5 seconds.
@@ -38,7 +38,7 @@ Then we add start the run, and add new cube every second.
         sim.resume(); 
     }
 
-    sim.stop();
+    sim.stop(); // stop the simulation after breaking out of the loop
 }
 ```
 
@@ -80,6 +80,3 @@ Try compiling and running this.
 **Result** 
 
 <img src="https://i.imgur.com/04yR6Uc.gif" width="400" height="400">
-
-
-

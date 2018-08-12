@@ -16,13 +16,7 @@ If you are using CLion, it will generate a CMakeList.txt file for you. If so, ju
 
 ```CMake
 find_package(Loch CONFIG REQUIRED)
-if (Loch_FOUND)
-    message(STATUS "Loch FOUND")
-    include_directories(${Loch_INCLUDE_DIRS})
-    link_libraries(${Loch_LIBRARIES})
-else()
-    message(STATUS "LOCH NOT FOUND")
-endif()
+target_link_libraries(my_target PRIVATE Loch)
 ```
 
 Linking to Loch is handled through CMake. If you are using Visual Studio, see the instructions under the tutorials header in the wiki. You will need to include the headers for the Loch library and link the Loch.lib/.a static library.

@@ -2,6 +2,23 @@
 
 Now that the library is installed, you can begin setting up your first project. We will be building a simple cube simulation with a global plane constraint (causing it to bounce).
 
+### CMake
+
+The Loch library is a CMake project, and is easiest to include in your project using CMake. To include the library with CMake, create a CMakeLists.txt file in your project directory. That CMakeLists.txt file determines your project structure, handles linking and executable creation, and all other build settings. CMake is essentially a more portable and flexible version of the usual Makefiles. At a minimum, your CMakeLists.txt file should contain:
+
+```cmake
+cmake_minimum_required(VERSION 3.10)
+project(myproject)
+
+set(CMAKE_CXX_STANDARD 17)
+
+add_executable(mytarget main.cpp)
+find_package(Loch CONFIG REQUIRED)
+target_link_libraries(mytarget PRIVATE Loch)
+```
+
+where myproject and mytarget can be replaced with more descriptive names.
+
 ### Headers
 
 All of the library headers can be found in <Loch/sim.h>, which is exported to a global location when the library is built and installed. When not using CMake to build the project, you may need to manually add the header path to  the XCode or Visual Studio project (on Windows, the path is C:/Project Files/Loch/include/Loch, and on Linux and Mac OS it is /usr/local/include/Loch). 
@@ -61,11 +78,12 @@ Next, we'd like to constraint the plane to stay above the xy-plane, which we can
 
 ### Starting the simulation
 
-The simulation runs asynchronously, so the user can continue to run commands while it is running. In this case, we do not need to make modifications during the run, so we can just start the simulation and let it run until it is finished.
+The simulation runs asynchronously, so the user can continue to run commands while it is running. In this case, we do not need to make modifications during the run, so we can just start the simulation and let it run until it is finished. The setBreakpoint command will stop the simulation at the specified time, but will not otherwise block the CPU.
 
 ```C++
     double runtime = 10.0;
-    sim.start(runtime);
+    sim.setBreakpoint(runtime);
+    sim.start();
 }
 ```
 
@@ -106,7 +124,7 @@ int main() {
     sim.createPlane(Vec(0, 0, 1), 0); // our plane has a unit normal in the z-direction, with 0 offset.
 
     double runtime = 10.0;
-    sim.setBreakpoint(10.0);
+    sim.setBreakpoint(runtime);
     sim.start();
 }
 ```

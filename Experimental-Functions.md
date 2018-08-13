@@ -1,0 +1,1 @@
+The library also has an experimental branch with STL support, rotations, and many other features. This will cover some of them.

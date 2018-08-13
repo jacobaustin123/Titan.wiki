@@ -12,3 +12,5 @@ where my_target is the name of your target. Note that, when using the master (pa
 ```
 cmake -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake
 ```
+
+Once you have your CMakeLists.txt file, create a main.cpp file which will contain your code. See the tutorials for examples using the Loch library.

@@ -16,14 +16,14 @@ C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v9.2/include # CUDA headers p
 
 and the following headers should be linked (or moved into the project library in the case of dlls)
 ```
-C:\Users\CreativeMachines\Documents\vcpkg\installed\x64-windows\lib\Loch.lib
-C:\Users\CreativeMachines\Documents\vcpkg\installed\x64-windows\bin\Loch.dll
+...vcpkg\installed\x64-windows\lib\Loch.lib
+...\vcpkg\installed\x64-windows\bin\Loch.dll
 C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v9.2\lib\x64\cudart_static.lib # cuda runtime static library
 opengl32 # opengl
 glu32optimized # GLU (opengl)
 ...\vcpkg\installed\x64-windows\lib\glfw3dll.lib # glfw
 ...\vcpkg\installed\x64-windows\libglew32d.lib # glew regular
-C:\Users\CreativeMachines\Documents\vcpkg\installed\x64-windows\bin\glfw3.dll
-C:\Users\CreativeMachines\Documents\vcpkg\installed\x64-windows\bin\glew32.dll
+...\vcpkg\installed\x64-windows\bin\glfw3.dll
+...s\vcpkg\installed\x64-windows\bin\glew32.dll
 ```
 **Note again that these depend strongly on your installation. It is strongly recommended to either use CMake or to understand where these dependencies are stored on your computer.**

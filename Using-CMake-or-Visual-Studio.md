@@ -10,8 +10,8 @@ target_link_libraries(my_target PRIVATE Loch)
 command is included. If you are building instead using Visual Studio or some other build system, you must make sure to add OpenGL, GLEW, GLM, GLFW, and CUDA headers and libraries to your compiler's include and library paths. In particular, the include paths on Windows should include (these will differ on your system depending on installation versions):
 
 ```
-C:\Users\CreativeMachines\Documents\vcpkg\installed\x64-windows\include # vcpkg installation path, including all dependency headers
-C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v9.2/include # CUDA headers path
+...\vcpkg\installed\x64-windows\include # vcpkg installation path, including all dependency headers
+C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v9.2\include # CUDA headers path
 ```
 
 and the following headers should be linked (or moved into the project library in the case of dlls)

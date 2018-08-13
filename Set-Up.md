@@ -4,7 +4,8 @@
 * Install the NVIDIA CUDA Toolkit
 * Install vcpkg and add the portfile
 * Build and install the library
- 
+* (Optional) Set up CLion or Visual Studio to use the library
+
 ## Step-by-Step installation process
 
 ### 1. Install Microsoft Visual Studio 2015
@@ -54,19 +55,31 @@ The last command will output a path to the vcpkg cmake file which you will need 
 
 This will download and install all the necessary dependencies into the vcpkg install folder. Everything is now installed, and you can use it to build a simple project. See the [next](https://github.com/ja3067/Loch/wiki/Creating-a-New-Project) page. 
 
-#### Using CLion
+### 5. (Optional) Using CLion or Visual Studio
 
-To build and run with CLion, several settings changes need to be made.
+#### CLion
 
-1. First, in Settings/Build, Execution, Deployment/CMake, make sure CMake Options is set to "-DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake" (i.e. the path to the vcpkg folder, no quotes). Note: If you have vcpkg installed in a different directory, use that path instead. This is the path you saved earlier in the process.
+CLion is a cross-platform IDE developed by IntelliJ, the creators of PyCharm and IDEA. The IDE uses CMake by default, so it is ideal for including our CMake project. To build and run your project with CLion, several settings changes need to be made.
 
-2. Make sure the compiler in Settings/Build, Execution, Deployment/Toolchains is set to Visual Studio 2015 or 2017 (14.0), and the architecture is set to 64-bit (amd64 on Windows).
+1. First, in Settings/Build, Execution, Deployment/CMake, make sure CMake Options includes the command
 
-* Note that there is a bug in CLion with CUDA support that causes it to run the wrong executable - if CLion is unable to run an executable, manually run the executables in the project directory.
+```
+-DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake
+``` 
 
-#### Using Visual Studio
+where the path points to the vcpkg folder. If you have vcpkg installed in a different directory, use that path instead. This is the path you saved earlier in the process.
 
-To use Visual Studio, please see the requirements in the [Using CMake or Visual Studio page](https://github.com/ja3067/Loch/wiki/Using-CMake-or-Visual-Studio). It is recommended to use Visual Studio 2017 with CMake support, opening your project as a CMake project. In Visual Studio, go to CMake/CMake Settings and generate a cmake settings JSON file for your project. In this file, under the x64-debug and x64-release targets, add the variables section of the following example. 
+2. Make sure the compiler in Settings/Build, Execution, Deployment/Toolchains is set to Visual Studio 2015 or 2017 (14.0), and the architecture is set to 64-bit (amd64 on Windows). _Do not use amd64_arm or any other compiler option_.
+
+* Note that there is sometimes a bug in CLion with CUDA support that causes it to run the wrong executable - if CLion is unable to run an executable, manually run the executable found in the project directory (it will be found in the cmake-build-debug or cmake-build-release folder depending on your settings). 
+
+* Note that CLion will sometimes find the library installed in the wrong directory, not the vcpkg version. If CLion is unable to find the library, or seems to have found the wrong version, try navigating to Program Files and Program Files (x86) and deleting any folder called "Loch". Then reload the CMake project (using File/Reload CMake Project). Sometimes you will also need to delete the cmake-build-debug folder, close CLion, and then reopen it and run File/Reload CMake Project.
+
+#### Visual Studio
+
+To use Visual Studio, ironically, it is recommended to use Visual Studio 2017 with CMake support, opening your project as a CMake project. However, there may be incompatibilities with CUDA, depending on the version, which make it difficult to use. If it is unable to find CUDA, try manually setting the toolchain version to v140 (you may need to install this version using the Visual Studio compiler). There are again some compatibility steps you may need to take to get Visual Studio to interface with vcpkg.
+
+1. In Visual Studio, go to CMake/CMake Settings and generate a CMakeSettings.json file for your project. In this file, under the x64-debug and x64-release targets, you may need to add the variables section of the following example. 
 
 ```json
 {
@@ -81,7 +94,9 @@ To use Visual Studio, please see the requirements in the [Using CMake or Visual 
 }
 ```
 
-If this fails, change env.VCPKG_DIR to the actual path to the vcpkg directory.
+If this fails, change env.VCPKG_DIR to the actual path to the vcpkg directory. 
+
+2. If you are unable to get Visual Studio 2017 to work, use Visual Studio 2015, but manually copy the Loch.dll dynamic library from the vcpkg/installed directory into your project directory. Then you should be able to include the headers found in the vcpkg/installed directory and link to the library file. 
 
 ### Uninstalling
 
@@ -121,7 +136,7 @@ cmake ..
 make install
 ```
 
-Mac OS graphics are currently experimental, and may not work. Use with Mac OS is not currently recommended since few if any Apple computers have Nvidia graphics cards.
+Mac OS graphics are currently experimental, and may not work. Use with Mac OS is not currently recommended since few if any Apple computers have Nvidia graphics cards. If you have a Mac OS computer which ought to be supported, send me a message. It is possible, but may requiring some refactoring of the graphics, since Mac OS is very restrictive with multithreading and OpenGL.
 
 ## Testing your installation:
 
@@ -140,4 +155,4 @@ make
 
 Both tests should display a bouncing ball which should close after 10 seconds (if graphics are enabled). These two tests are designed to test the CUDA integration and the integrity of the installation. Now you are ready to include the library in your own project. To do this, see the Tutorials section. 
 
-To run these on windows, open the tests/test1 or tests/test2 directories in CLion or some other IDE which supports CMake (Visual Studio 2017 should work for this) and build and run the projects.
+To run these on Windows, open the tests/test1 or tests/test2 directories in CLion or some other IDE which supports CMake (Visual Studio 2017 should work for this) and build and run the projects.

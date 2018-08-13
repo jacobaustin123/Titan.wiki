@@ -6,11 +6,11 @@ The library now experimentally supports importing STL files and converting them 
 
 To use an STL file, run the command
 
-## Quality of Life Improvements
-
 ### Container * importFromSTL(const std::string & path, double density = 10.0, int num_rays = 5);
 
 This command takes a path to a valid STL file, parses it, and returns a container object containing a mass spring lattice inside the STL object passed. The .stl file must describe a closed surface. The density specifies the number of masses per unit volume, and is set to 10 by default. For finer structures, densities as high as 100 may be needed. The num_rays parameter determines how many rays the algorithm uses to determine if a mass lies inside or outside the STL file. 5 is usually sufficient for reasonable geometries.
+
+## Quality of Life Improvements
 
 ### void Container::rotate(const Vec & axis, double angle)
 

@@ -28,4 +28,32 @@ The camera can also now be moved in the experimental version. You can move the c
 
 A counterpart to the previous method, this merely displaces the camera by a fixed amount, leaving its target and up_vector unchanged.
 
+## Examples:
 
+```c++
+#include <Loch/sim.h>
+
+int main() {
+    Simulation sim;
+
+    Lattice * l2 = sim.createLattice(Vec(0, 0, 10), Vec(5, 5, 5), 10, 10, 10);
+    
+//  Container * l2 = sim.importFromSTL("test.STL", 50, 5); // replace the path with a binary STL file and uncomment the line
+
+    sim.setAllSpringConstantValues(1E4);
+    l2 -> rotate(Vec(0, 0, 1), -0.78);
+
+    sim.createPlane(Vec(0, 0, 1), 0);
+
+    sim.setGlobalForce(Vec(0, 0, -4.5));
+    sim.start(); // 10 second runtime.
+
+    while (true) {
+        sim.pause(sim.time() + 1);
+        sim.get(l2);
+        l2 -> rotate(Vec(0, 0, 1), 0.5);
+        sim.set(l2);
+        sim.resume();
+    }
+}
+```

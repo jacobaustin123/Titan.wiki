@@ -110,18 +110,24 @@ It can be reinstalled at any time using ```./vcpkg install loch --triplet x64-wi
 
 ## Linux Installation:
 
-Linux installation is much simpler. Simply run
+Linux installation is very similar. Just download vcpkg, copy the zip into the downloads directory in vcpkg, and then run
 
 ```
-sudo apt-get install glfw3 glm GLEW # or your distribution's package manager.
-git clone https://github.com/ja3067/Loch.git
-cd Loch
-mkdir build
-cmake ..
-make install
+./vcpkg install loch
 ```
 
-or install vcpkg, copy the loch directory into the ports folder, copy the zip, and run ```./vcpkg install loch```.
+which will handle all of the dependencies for you. At the moment, due to a bug, you may need to include the line 
+
+```cmake
+project(myproject LANGUAGES CXX CUDA)
+```
+
+in whatever project uses our library. This is because certain environment variables which are needed by the library are not being set properly. In some cases, if CMake cannot find CUDA, you will need to manually set
+
+```cmake
+set(CMAKE_CUDA_COMPILER /usr/local/cuda/bin/nvcc)
+```
+or whatever the path to the CUDA nvcc compiler is.
 
 ## Mac OS Installation:
 

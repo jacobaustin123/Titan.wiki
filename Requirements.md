@@ -9,7 +9,7 @@ PLoch is written in C++ and is compatible with several programming environments.
 ## Software Requirements 
 
 ### Windows
-* [Microsoft Visual Studio 2015 or 2017](https://msdn.microsoft.com/en-us/library/e2h7fzkw.aspx)
+* [Microsoft Visual Studio 2015](https://msdn.microsoft.com/en-us/library/e2h7fzkw.aspx) or [2017](https://visualstudio.microsoft.com/downloads/)
 * [Nvidia CUDA Toolkit](https://developer.nvidia.com/cuda-downloads)  
 * [Git](https://git-scm.com/downloads)
 * [vcpkg](https://github.com/Microsoft/vcpkg) for installing dependencies

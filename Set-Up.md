@@ -16,7 +16,7 @@ Download Microsoft Visual Studio Community 2015 (with Update 3) from the provide
 
 Download Microsoft Visual Studio Community 2017 from Microsoft [(link)](https://visualstudio.microsoft.com/downloads/) and follow the installer instructions to install the Visual C++ compiler and v140 toolkit. You do not need to install the Visual Studio IDE or any other tools (only Visual C++ tools), although you may want to install the IDE if you prefer to develop in Visual Studio over CLion.
 
-*Once Visual Studio 2017 is installed, you will have to make a few changes to let it interface with CUDA. You will need to 
+_Once Visual Studio 2017 is installed, you will have to make a few changes to let it interface with CUDA._ You will need to 
 
 1. Open C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v9.2\include\crt\host_config.h
 2. Find the line ```#if _MSC_VER < 1600 || _MSC_VER > 1913``` and replace it with just  ```#if _MSC_VER < 1600```

@@ -1,6 +1,6 @@
 ## Windows Installation:
 
-* Install Microsoft Visual Studio 2015 _(Visual Studio 2017 does not work with CUDA, currently)_
+* Install Microsoft Visual Studio 2015 or 2017
 * Install the NVIDIA CUDA Toolkit
 * Install vcpkg and add the portfile
 * Build and install the library
@@ -8,11 +8,15 @@
 
 ## Step-by-Step installation process
 
-### 1. Install Microsoft Visual Studio 2015
+### 1a. Install Microsoft Visual Studio 2015
 
 Download Microsoft Visual Studio Community 2015 (with Update 3) from the provided [link](https://msdn.microsoft.com/en-us/library/e2h7fzkw.aspx) and follow the installer instructions to install the Visual C++ compiler and v140 toolkit. You do not need to install the Visual Studio IDE or any other tools (only Visual C++ tools). You may need to subscribe for free to My Visual Studio to access older versions.
 
-Note: do not download VS 2017, there are several incompatibilities with CUDA and only Visual Studio 2015 is guaranteed to work. You may need a free Microsoft Developer account to download VS 2015. We are working to resolve this issue, but VS 2015 is the only stable release which is guaranteed to be compatible with CUDA.
+### 1b. Install Microsoft Visual Studio 2017
+
+Download Microsoft Visual Studio Community 2017 from Microsoft [(link)](https://visualstudio.microsoft.com/downloads/) and follow the installer instructions to install the Visual C++ compiler and v140 toolkit. You do not need to install the Visual Studio IDE or any other tools (only Visual C++ tools), although you may want to install the IDE if you prefer to develop in Visual Studio over CLion.
+
+*Once Visual Studio 2017 is installed, you will have to make a few changes to let it interface with CUDA. 
 
 ### 2. Install NVIDIA CUDA
 

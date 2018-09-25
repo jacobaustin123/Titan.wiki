@@ -1,12 +1,4 @@
-The library also has an experimental branch with STL support, rotations, and many other features. This will cover some of them. To install the experimental branch, follow the uninstallation instructions [here](https://github.com/ja3067/Loch/wiki/Set-Up#uninstalling). Then in a directory on your computer, do:
-
-```
-git clone https://github.com/ja3067/Loch.git
-cd Loch
-git checkout experimental
-```
-
-then follow the original installation instructions (zip the directory, copy it to the vcpkg folder, etc.)
+The library also has an experimental branch with STL support, rotations, and many other features. This will cover some of them. These have now been merged into the master branch, and this page will be updated to reflect that soon.
 
 ## STL Files
 

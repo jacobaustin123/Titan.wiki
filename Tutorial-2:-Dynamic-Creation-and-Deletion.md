@@ -4,10 +4,10 @@ In this tutorial, we will create and delete cubes dynamically throughout the run
 
 ### Setup
 
-See the first tutorial for the full project setup. As before, include the Loch simulation header to access the library methods.
+See the first tutorial for the full project setup. As before, include the Titan simulation header to access the library methods.
 
 ```C++
-#include <Loch/sim.h>
+#include <Titan/sim.h>
 #include <math.h>
 ```
 
@@ -49,7 +49,7 @@ This program is easy to write, but runs a rather complicated simulation. After s
 The full program now looks like this:
 
 ```C++
-#include <Loch/sim.h>
+#include <Titan/sim.h>
 #include <math.h>
 
 int main() {

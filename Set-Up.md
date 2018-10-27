@@ -1,3 +1,7 @@
+# Installation:
+
+Below are installation instructions for Windows and Linux. Troubleshooting details can be found below.
+
 ## Windows Quick Installation:
 
 This quick installation guide assumes you already have a C++ compiler installed, like Microsoft Visual Studio 2015/2017. We will:

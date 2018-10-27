@@ -1,10 +1,10 @@
-## Creating a new project using the Loch library
+## Creating a new project using the Titan library
 
-The Loch library is built using CMake and is intended to be included in a CMake project. In a new project, to import the Loch library, simply include the lines after creating your target (in this example, your target is called my_target).
+The Titan library is built using CMake and is intended to be included in a CMake project. In a new project, to import the Titan library, simply include the lines after creating your target (in this example, your target is called my_target).
 
 ```cmake
-find_package(Loch CONFIG REQUIRED)
-target_link_libraries(my_target PRIVATE Loch)
+find_package(Titan CONFIG REQUIRED)
+target_link_libraries(my_target PRIVATE Titan)
 ```
 
 where my_target is the name of your target. Note that, when using the master (package) branch, any project you compile with Windows using the graphics version (default) will have to reference the vcpkg directory, i.e. it will need to be built using
@@ -13,7 +13,7 @@ where my_target is the name of your target. Note that, when using the master (pa
 cmake -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake
 ```
 
-Once you have your CMakeLists.txt file, create a main.cpp file which will contain your code. See the tutorials for examples using the Loch library.
+Once you have your CMakeLists.txt file, create a main.cpp file which will contain your code. See the tutorials for examples using the Titan library.
 
 ## Note for Linux
 

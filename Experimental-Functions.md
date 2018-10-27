@@ -16,9 +16,9 @@ This command takes a path to a valid STL file, parses it, and returns a containe
 
 This member function of the Container class functions like the translate method, rotating a given container around its center of mass. The function first computes the centroid of the container and then rotates it by "angle" radians counterclockwise. This is an extrinsic rotation, so be careful about consecutive non-commutative rotations.
 
-### void setGlobalForce(const Vec & global)
+### void setGlobalAcceleration(const Vec & global)
 
-In the experimental version, gravity can be changed. The default is still a downwards 9.8 m/s^2 acceleration, but this can be configured by setting the force to some new global parameter. For no gravity, set global to Vec(0, 0, 0);
+In the experimental version, gravity can be changed. The default is still a downwards 9.8 m/s^2 acceleration, but this can be configured by setting the acceleration to some new global parameter. For no gravity, set global to Vec(0, 0, 0);
 
 ### void setViewport(const Vec & camera_position, const Vec & target_location, const Vec & up_vector)
 
@@ -45,7 +45,7 @@ int main() {
 
     sim.createPlane(Vec(0, 0, 1), 0);
 
-    sim.setGlobalForce(Vec(0, 0, -4.5));
+    sim.setGlobalAcceleration(Vec(0, 0, -4.5));
     sim.start(); // 10 second runtime.
 
     while (true) {

@@ -2,46 +2,22 @@
 
 In this tutorial, you will build a spring-connected tetrahedron and simulate its interaction with a contact plane.
 
-### Setup
+**1. Headers**
 
-The user should start by creating a ```main.cpp``` file for our code. This file will include the main user code and call Loch to start set up and begin the simulation.
+We will start by including some standard C++ header files that are needed to run the code and compute the coordinate of the tetrahedron's vertices. 
 
-**1. Start a C++ project**
+Do this by adding the following lines of code at the beginning of your main.cpp file:
 
-First we need to start by creating a ```main.cpp``` file for our code. This file will include the main user code and call Loch functions to set up the simulation and run it.
-
-**2. Write CMakeList.txt file**
-
-If you are using CLion, it will generate a CMakeList.txt file for you. If so, just add the lines:
-
-```CMake
-find_package(Loch CONFIG REQUIRED)
-target_link_libraries(my_target PRIVATE Loch)
-```
-
-Linking to Loch is handled through CMake. If you are using Visual Studio, see the instructions under the tutorials header in the wiki. You will need to include the headers for the Loch library and link the Loch.lib/.a static library.
-
-**3. Include standard header files**
-
-Next we will include some standard C++ header files that are needed to run the code and compute the coordinate of the tetrahedron's vertices. 
-
-Do this by adding the following lines of code at the beggining of your main.cpp file:
 ```c++
 #include <stdio.h>
 #include <stdlib.h>
-#include <cmath> //used to compute the tetrahedron properties
-```
-**4. Include Loch**  
-
-Once Loch has been included and linked to using CMake, and the standard headers have been added to ```main.cpp``` it is time to include the actual Loch library. This will enable your code to recognise Loch functions and run the simulation. Include Loch by adding the folling line of code after the header files:
-
-``` c++
-#include <Loch/sim.h> // includes Loch 
+#include <cmath> // used to compute the tetrahedron properties
+#include <Titan/sim.h> // includes Titan 
 ``` 
 
-**5. Compute the tetrahedron properties**
+**2. Compute the tetrahedron properties**
 
-At this point your ```main.cpp``` file should be prepared to run Loch code and start defining the simulation. Begin by computing the geometrical properties the tetrahedron you want to simulate:   
+At this point your ```main.cpp``` file should be prepared to run Titan code and start defining the simulation. Begin by computing the geometrical properties the tetrahedron you want to simulate:   
 
 ``` c++
 //Compute Tetrahedron mass coordinates
@@ -51,11 +27,11 @@ double D = sqrt(pow((L/2),2) + pow(R,2)); // Base triangle hypotenuse lenght
 double H = sqrt(pow(L,2) - pow(D,2)); // Tetrahedron height
 ```
 
-**6. Create masses for each of the tetrahedron's vertices**
+**3. Create masses for each of the tetrahedron's vertices**
 
 Once you have found the properties of the tetrahedron you may begin to define the simulation environment and recreate it by creating a mass at the coordinate of each of its vertices. Note: In order to create an interesting simulation we will create the masses at a certain height above the ground (which we will later specify to be at z=0) and will slightly shift one of them (observe how m4's x-coordinate is not 0) to introduce asymmetry in the simulation and obtain an interesting motion. 
 
-Creating the tetrahedron's masses will involve using Loch code for the first time, specifically the ```createMass()``` function. This function takes a Vector defining the mass' position as its input and defaults every other mass property (mass, velocity, accelertaion,...). Create the tetrahedron's 4 vertex masses by adding the following lines of code: 
+Creating the tetrahedron's masses will involve using Titan code for the first time, specifically the ```createMass()``` function. This function takes a Vector defining the mass' position as its input and defaults every other mass property (mass, velocity, acceleration,...). Create the tetrahedron's 4 vertex masses by adding the following lines of code: 
 
 ``` C++
 // Create Masses 
@@ -65,9 +41,9 @@ Mass * m3 = sim.createMass(Vec(0, D, 10));
 Mass * m4 = sim.createMass(Vec(0.1, 0, 10 - H));
 ```
 
-**7. Create springs between the masses** 
+**4. Create springs between the masses** 
 
-Once the masses have been created it is necessary to create springs between them. This can be done by using the Loch ```createSpring()``` function and inputing each of the spring's side masses. Note that a tetrahedron with 4 masses requires 6 springs to connect all them. Create the springs by adding the following code:
+Once the masses have been created it is necessary to create springs between them. This can be done by using the Titan ```createSpring()``` function and inputing each of the spring's side masses. Note that a tetrahedron with 4 masses requires 6 springs to connect all them. Create the springs by adding the following code:
 
 ```c++
 // Create Springs 
@@ -79,15 +55,16 @@ Spring * s5 = sim.createSpring(m2, m4);
 Spring * s6 = sim.createSpring(m3, m4);
 ```
 
-**8. Set Mass and Spring Properties**
+**5. Set Mass and Spring Properties**
 
 After creating the masses and springs it is possible to set custom properties for each of them. This tutorial achieves a visually accurate bouncing tetrahedron motion by modifying the properties of the springs and leaving the masses default properties unmodified. Specifically, the user will employ the ```default RestLenght()``` and ```setSpringConstant()``` functions. 
 
-Loch uses the minimun ```DeltaT``` (mass property) found in the simulation to determine the simulation's time resolution. In this tutorial the minimun DeltaT is set by using the ```sim.setMassDeltaT``` function, which sets all of the masses' ```DeltaT```.  
+Titan uses the minimum ```DeltaT``` (mass property) found in the simulation to determine the simulation's time resolution. In this tutorial the minimum DeltaT is set by using the ```sim.setMassDeltaT``` function, which sets all of the masses' ```DeltaT```.  
 
 Note: the user may choose to modify the mass properties instead or use a combination of mass and spring custom properties to achieve a similar motion to the one resulting from this tutorial.
 
 The spring properties and simulation time resolution can be changed by adding the following lines of code:
+
 ```c++
 //Set Properties
 sim.defaultRestLength(); //Set the springs' rest length to the initial distance between masses
@@ -95,19 +72,21 @@ sim.setSpringConstant(10000); // Spring constant [N/m]
 sim.setDeltaT(0.0001); //Simulation Time resolution [s]
 ```
 
-**9. Create a ground contact to simulate the ground plane**
+**5. Create a ground contact to simulate the ground plane**
 
 After fully defining the simulation object, that is, the tetrahedron, the user may choose to define contact or constraint conditions. In this tutorial, a plane contact defined at z=0 will be used to simulate a gorund plane. 
 
 Said ground plane can be defined by adding the following line of code: 
+
 ```c++
 //Create a ground contact
 sim.createPlane(Vec(0, 0, 1);
 ```
 
-Note: Unline constraint elements, which need to be defined and associated to masses, Contacts only need to be defined in order to work.
+Note: Unlike constraint elements, which need to be defined and associated to masses, contacts only need to be defined in order to work.
 
-**10. Set up the simulation runtime** 
+**6. Set up the simulation runtime** 
+
 Having finished setting all of the simulation elements, the user may choose to set a duration and start the simulation. A simulation runtime (how long the simulation will run for in virtual time) can be set by setting a breakpoint before or during the run.
 
 The simulation may be scheduled and first run by adding the following lines of code:
@@ -118,7 +97,7 @@ sim.setBreakpoint(10.0);
 sim.start(); //Starts the simulation
 ```
 
-**11. Compile and run**  
+**6. Compile and run**  
 
 Once the code is finished, the user may choose to compile the graphics or non graphics branch of the project and run the output executable manually. 
 

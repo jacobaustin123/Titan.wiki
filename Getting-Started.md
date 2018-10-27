@@ -1,7 +1,7 @@
 ## **Basic Concepts** 
 
 ### **Environment** 
-Loch runs simulations in a Simulation object which holds references to user defined objects, graphics buffers, constraints, and other data. Data is held on the GPU, with the user interacting with CPU objects which can fetch data from the GPU, modify it, and push it back to the simulation in real time. The Simulation object controls things like the duration of the run, graphics/rendering options like the viewport, and GPU parameters.
+Titan runs simulations in a Simulation object which holds references to user defined objects, graphics buffers, constraints, and other data. Data is held on the GPU, with the user interacting with CPU objects which can fetch data from the GPU, modify it, and push it back to the simulation in real time. The Simulation object controls things like the duration of the run, graphics/rendering options like the viewport, and GPU parameters.
 
 ### **Masses** 
 The simplest discrete simulation elements. Point masses have individual physical properties (mass, position, velocity, acceleration) and can be affected by forces exerted by different sources. 
@@ -16,7 +16,7 @@ Masses and springs may belong to Containers which enable efficient and convenien
 
 ### **Forces** 
 
-Forces in Ploch are defined by 3D vectors and affect masses during the simulation. Forces can be a result of several interactions:
+Forces in Titan are defined by 3D vectors and affect masses during the simulation. Forces can be a result of several interactions:
 * Mass-Spring Hooke’s forces due to Springs connecting masses
 * Mass interactions with contact elements  
 * Global accelerations (i.e. gravity) set up by the user
@@ -24,7 +24,7 @@ Forces in Ploch are defined by 3D vectors and affect masses during the simulatio
 ### **Contacts** 
 Contacts are predefined simulation elements that apply forces to masses when certain positional requirements are met. Contact elements only need to be initialized to start working.
 
-Contacts included in PLoch:
+Contacts included in Titan:
 
 * **Plane:** Applies a normal force based on the masse’s displacement after breaching one face of the plane. 
 * **Sphere:** Applies a normal force based on the masses’ displacement after breaching the sphere’s surface. 
@@ -33,7 +33,7 @@ Contacts included in PLoch:
 
 Constraints are positional limitations imposed on masses. Constraints need to be initialized and then associated to masses in order to work.
 
-Constraints included in PLoch:
+Constraints included in Titan:
 
 * **Direction:** Constraints the movement of masses to one direction only. 
 * **Plane:** Constraints the movement of masses to a plane. The plane is defined by a normal vector and and the masse’s position at the time of its application. 
@@ -42,7 +42,7 @@ Masses can also be marked as "fixed", meaning that they cannot move, and drag ca
 
 ## Dynamic Simulations 
 
-The Loch simulation environment is asynchronous and dynamic. The user can make arbitrary modifications to the simulation during the run, and these will be immediately reflected in the simulation. The user can:
+The Titan simulation environment is asynchronous and dynamic. The user can make arbitrary modifications to the simulation during the run, and these will be immediately reflected in the simulation. The user can:
 
 * Fetch values from the GPU using sim.get(...)
 * Push values to the GPU using sim.set(...)

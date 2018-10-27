@@ -1,4 +1,4 @@
-Titan is a comprehensive C++ library for GPU-accelerated physics simulation of mass-springs systems. Loch allows users to:
+Titan is a comprehensive C++ library for GPU-accelerated physics simulation of mass-springs systems. Titan allows users to:
 
 * Design and run GPU-accelerated point mass-spring physics simulations 
 * Extract data from and modify the simulation during the run

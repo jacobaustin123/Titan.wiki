@@ -1,4 +1,4 @@
-PLoch is written in C++ and is compatible with several programming environments.
+Titan is written in C++ and is compatible with several programming environments.
 
 **Programming Languages:**
 * Fully Featured Wrappers: C++, Python (3.x)

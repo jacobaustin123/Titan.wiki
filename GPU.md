@@ -1,4 +1,4 @@
-Loch's main function is to enable users to run GPU-accelerated simulations with low level control. NVIDIA CUDA is used to run simulations on the GPU using custom data structures that serve as containers for data created on the CPU. 
+Titan's main function is to enable users to run GPU-accelerated simulations with low level control. NVIDIA CUDA is used to run simulations on the GPU using custom data structures that serve as containers for data created on the CPU. 
 
 ## GPU Computations
 

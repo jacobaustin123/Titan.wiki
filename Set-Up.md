@@ -31,10 +31,10 @@ Download the NVIDIA CUDA Toolkit from the provided [link](https://developer.nvid
 
 The library does not provided any binaries in the repository, but they can be built using CMake and vcpkg. To do so,
 
-* Navigate to a directory on your computer where you want the library to be stored. Then run the git clone command to download the repository to a "Loch" folder using:
+* Navigate to a directory on your computer where you want the library to be stored. Then run the git clone command to download the repository to a "Titan" folder using:
 
 ```
-git clone https://github.com/ja3067/Loch.git
+git clone https://github.com/ja3067/Titan.git
 ```
 
 ### 4. Install vcpkg and the library
@@ -56,13 +56,13 @@ cd vcpkg
 ./vcpkg integrate install
 ```
 
-The last command will output a path to the vcpkg cmake file which you will need to include in future projects to use the Loch library. Copy this somewhere. Then navigate to the Loch download from step 3 and copy the Loch/vcpkg/loch folder to vcpkg/ports. Then zip the entire Loch directory and copy it to vcpkg/downloads/Loch.zip (you may need to create the downloads folder). Then from the vcpkg directory run:
+The last command will output a path to the vcpkg cmake file which you will need to include in future projects to use the Titan library. Copy this somewhere. Then navigate to the Titan download from step 3 and copy the Titan/vcpkg/titan folder to vcpkg/ports. Then zip the entire Titan directory and copy it to vcpkg/downloads/Titan.zip (you may need to create the downloads folder). Then from the vcpkg directory run:
 
 ```
-./vcpkg install --triplet x64-windows loch
+./vcpkg install --triplet x64-windows titan
 ```
 
-This will download and install all the necessary dependencies into the vcpkg install folder. Everything is now installed, and you can use it to build a simple project. See the [next](https://github.com/ja3067/Loch/wiki/Creating-a-New-Project) page. 
+This will download and install all the necessary dependencies into the vcpkg install folder. Everything is now installed, and you can use it to build a simple project. See the [next](https://github.com/ja3067/Titan/wiki/Creating-a-New-Project) page. 
 
 ### 5. (Optional) Using CLion or Visual Studio
 
@@ -82,7 +82,7 @@ where the path points to the vcpkg folder. If you have vcpkg installed in a diff
 
 * Note that there is sometimes a bug in CLion with CUDA support that causes it to run the wrong executable - if CLion is unable to run an executable, manually run the executable found in the project directory (it will be found in the cmake-build-debug or cmake-build-release folder depending on your settings). 
 
-* Note that CLion will sometimes find the library installed in the wrong directory, not the vcpkg version. If CLion is unable to find the library, or seems to have found the wrong version, try navigating to Program Files and Program Files (x86) and deleting any folder called "Loch". Then reload the CMake project (using File/Reload CMake Project). Sometimes you will also need to delete the cmake-build-debug folder, close CLion, and then reopen it and run File/Reload CMake Project.
+* Note that CLion will sometimes find the library installed in the wrong directory, not the vcpkg version. If CLion is unable to find the library, or seems to have found the wrong version, try navigating to Program Files and Program Files (x86) and deleting any folder called "Titan". Then reload the CMake project (using File/Reload CMake Project). Sometimes you will also need to delete the cmake-build-debug folder, close CLion, and then reopen it and run File/Reload CMake Project.
 
 #### Visual Studio
 
@@ -105,24 +105,24 @@ To use Visual Studio, ironically, it is recommended to use Visual Studio 2017 wi
 
 If this fails, change env.VCPKG_DIR to the actual path to the vcpkg directory. 
 
-2. If you are unable to get Visual Studio 2017 to work, use Visual Studio 2015, but manually copy the Loch.dll dynamic library from the vcpkg/installed directory into your project directory. Then you should be able to include the headers found in the vcpkg/installed directory and link to the library file. 
+2. If you are unable to get Visual Studio 2017 to work, use Visual Studio 2015, but manually copy the Titan.dll dynamic library from the vcpkg/installed directory into your project directory. Then you should be able to include the headers found in the vcpkg/installed directory and link to the library file. 
 
 ### Uninstalling
 
-To remove the loch library, simply run
+To remove the titan library, simply run
 
 ```
-./vcpkg remove loch --triplet x64-windows
+./vcpkg remove titan --triplet x64-windows
 ```
 
-It can be reinstalled at any time using ```./vcpkg install loch --triplet x64-windows```. If you want to repeat this process with a new build of the Loch library, you will need not only to remove the vcpkg installation, but also delete the decompressed source code in vcpkg/buildtrees/loch. Then recopy the zip and reinstall.
+It can be reinstalled at any time using ```./vcpkg install titan --triplet x64-windows```. If you want to repeat this process with a new build of the Titan library, you will need not only to remove the vcpkg installation, but also delete the decompressed source code in vcpkg/buildtrees/titan. Then recopy the zip and reinstall.
 
 ## Linux Installation:
 
 Linux installation is very similar. Just download vcpkg, copy the zip into the downloads directory in vcpkg, and then run
 
 ```
-./vcpkg install loch
+./vcpkg install titan
 ```
 
 which will handle all of the dependencies for you. At the moment, due to a bug, you may need to include the line 
@@ -144,8 +144,8 @@ Mac OS installation is virtually identical.
 
 ```
 brew install glfw3 glm GLEW # must have homebrew installed
-git clone https://github.com/ja3067/Loch.git
-cd Loch
+git clone https://github.com/ja3067/Titan.git
+cd Titan
 mkdir build
 cmake ..
 make install
@@ -155,7 +155,7 @@ Mac OS graphics are currently experimental, and may not work. Use with Mac OS is
 
 ## Testing your installation:
 
-The library comes with several tests which demonstrate basic aspects of the program. To run the tests on Linux or Mac, navigate to Loch/tests and run 
+The library comes with several tests which demonstrate basic aspects of the program. To run the tests on Linux or Mac, navigate to Titan/tests and run 
 
 ```
 mkdir build

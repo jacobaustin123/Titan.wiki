@@ -31,7 +31,7 @@ A counterpart to the previous method, this merely displaces the camera by a fixe
 ## Examples:
 
 ```c++
-#include <Loch/sim.h>
+#include <Titan/sim.h>
 
 int main() {
     Simulation sim;

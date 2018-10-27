@@ -4,7 +4,7 @@ Now that the library is installed, you can begin setting up your first project. 
 
 ### CMake
 
-The Loch library is a CMake project, and is easiest to include in your project using CMake. To include the library with CMake, create a CMakeLists.txt file in your project directory. That CMakeLists.txt file determines your project structure, handles linking and executable creation, and all other build settings. CMake is essentially a more portable and flexible version of the usual Makefiles. At a minimum, your CMakeLists.txt file should contain:
+The Titan library is a CMake project, and is easiest to include in your project using CMake. To include the library with CMake, create a CMakeLists.txt file in your project directory. That CMakeLists.txt file determines your project structure, handles linking and executable creation, and all other build settings. CMake is essentially a more portable and flexible version of the usual Makefiles. At a minimum, your CMakeLists.txt file should contain:
 
 ```cmake
 cmake_minimum_required(VERSION 3.10)
@@ -13,20 +13,20 @@ project(myproject)
 set(CMAKE_CXX_STANDARD 17)
 
 add_executable(mytarget main.cpp)
-find_package(Loch CONFIG REQUIRED)
-target_link_libraries(mytarget PRIVATE Loch)
+find_package(Titan CONFIG REQUIRED)
+target_link_libraries(mytarget PRIVATE Titan)
 ```
 
-where myproject and mytarget can be replaced with more descriptive names.
+where myproject and mytarget can be replaced with more descriptive names. On Linux, you may need to change the ```project(myproject)``` line to ```project(myproject LANGUAGES CXX CUDA)``` due to some issues.
 
 ### Headers
 
-All of the library headers can be found in <Loch/sim.h>, which is exported to a global location when the library is built and installed. When not using CMake to build the project, you may need to manually add the header path to  the XCode or Visual Studio project (on Windows, the path is C:/Project Files/Loch/include/Loch, and on Linux and Mac OS it is /usr/local/include/Loch). 
+All of the library headers can be found in <Titan/sim.h>, which is exported to a global location when the library is built and installed using vcpkg. You will need to include a path to the vcpkg installation in the project, as directed in the installation guide.
 
 To start:
 
 ```C++
-#include <Loch/sim.h>
+#include <Titan/sim.h>
 ```
 
 ### Setting up the cube
@@ -92,7 +92,7 @@ The simulation runs asynchronously, so the user can continue to run commands whi
 The full program now looks like this:
 
 ```C++
-#include <Loch/sim.h>
+#include <Titan/sim.h>
 
 int main() {
     Simulation sim; // create the basic simulation object.
@@ -132,7 +132,7 @@ int main() {
 The same thing can be achieved more or less with the built in sim.createCube(const Vec & center, const Vec & sides) method, i.e.
 
 ```C++
-#include <Loch/sim.h>
+#include <Titan/sim.h>
 
 int main() {
     sim.createCube(Vec(0, 0, 10), Vec(2, 2, 2));

@@ -7,7 +7,7 @@ In this tutorial, we will apply constraints to various objects and leverage the 
 See the first tutorial for the full project setup. As before, include the Loch simulation header to access the library methods.
 
 ```C++
-#include <Loch/sim.h>
+#include <Titan/sim.h>
 ```
 
 ### Setting up the simulation
@@ -56,7 +56,7 @@ When you run this program, you should be able to see the simulation running, wit
 The full program now looks like this:
 
 ```C++
-#include <Loch/sim.h>
+#include <Titan/sim.h>
 int main() {
     Simulation sim; // create the basic simulation object.
     Lattice * l1 = sim.createLattice(Vec(0, 0, 20), Vec(5, 5, 5), 5, 5, 5);

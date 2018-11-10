@@ -5,6 +5,7 @@
     * [**Requirements**](https://github.com/ja3067/Titan/wiki/Requirements)
     * [**Set Up**](https://github.com/ja3067/Titan/wiki/Set-Up)
     * [**Creating A New Project**](https://github.com/ja3067/Titan/wiki/Creating-a-New-Project)
+    * **Python**
 * **About the Titan Library**
     * [**Basic Concepts**](https://github.com/ja3067/Titan/wiki/Getting-Started)
     * **Functions**
@@ -22,7 +23,8 @@
         * [**CPU**](https://github.com/ja3067/Titan/wiki/CPU)
         * [**GPU**](https://github.com/ja3067/Titan/wiki/GPU)
 * **Tutorials**
-    * [**Tutorial 1: Creating a Bouncing Cube**](https://github.com/ja3067/Titan/wiki/Tutorial-1:-Bouncing-Cube)
-    * [**Tutorial 2: Dynamic Creation and Deletion**](https://github.com/ja3067/Titan/wiki/Tutorial-2:-Dynamic-Creation-and-Deletion)
-    * [**Tutorial 3: Constraints**](https://github.com/ja3067/Titan/wiki/Tutorial-3:-Constraints)
-    * [**Tutorial 4: Simulating a bouncing tetrahedron**](https://github.com/ja3067/Titan/wiki/Tutorial-4:-Simulating-a-bouncing-tetrahedron)
+    * **C++**
+        * [**Tutorial 1: Creating a Bouncing Cube**](https://github.com/ja3067/Titan/wiki/Tutorial-1:-Bouncing-Cube)
+        * [**Tutorial 2: Dynamic Creation and Deletion**](https://github.com/ja3067/Titan/wiki/Tutorial-2:-Dynamic-Creation-and-Deletion)
+        * [**Tutorial 3: Constraints**](https://github.com/ja3067/Titan/wiki/Tutorial-3:-Constraints)
+        * [**Tutorial 4: Simulating a bouncing tetrahedron**](https://github.com/ja3067/Titan/wiki/Tutorial-4:-Simulating-a-bouncing-tetrahedron)

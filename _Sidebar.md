@@ -5,7 +5,7 @@
     * [**Requirements**](https://github.com/ja3067/Titan/wiki/Requirements)
     * [**Set Up**](https://github.com/ja3067/Titan/wiki/Set-Up)
     * [**Creating A New Project**](https://github.com/ja3067/Titan/wiki/Creating-a-New-Project)
-    * **Python**
+    * [**Python**](https://github.com/ja3067/Titan/wiki/Python-Build)
 * **About the Titan Library**
     * [**Basic Concepts**](https://github.com/ja3067/Titan/wiki/Getting-Started)
     * **Functions**

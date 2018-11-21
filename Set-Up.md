@@ -116,8 +116,8 @@ To install and use Microsoft Visual Studio Community 2017 with Titan, download M
 
 _Once Visual Studio 2017 is installed, you will have to make a few changes to let it interface with CUDA._ You will need to 
 
-1. Open C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v9.2\include\crt\host_config.h
-2. Find the line ```#if _MSC_VER < 1600 || _MSC_VER > 1913``` and replace it with just  ```#if _MSC_VER < 1600```
+* Open C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v9.2\include\crt\host_config.h
+* Find the line ```#if _MSC_VER < 1600 || _MSC_VER > 1913``` and replace it with just  ```#if _MSC_VER < 1600```
 
 For some reason, CUDA is made incompatible with newer versions of Visual Studio, but disabling this has no adverse effects.
 

@@ -74,7 +74,7 @@ or whatever the path to the CUDA nvcc compiler is.
 
 # Troubleshooting and Uninstallation
 
-## Using an IDE with the Titan library and vcpkg
+### Using an IDE with the Titan library and vcpkg
 
 Vcpkg is a convenient cross-platform dependency management system developed by Microsoft, designed to work seamlessly with CMake. In any of the installation instructions above, you saved a command like "-DCMAKE_TOOLCHAIN_FILE=/Users/username/Documents/vcpkg/scripts/buildsystems/vcpkg.cmake". This is the command that must be passed to CMake to build a project using dependencies installed by vcpkg. This can be passed directly to vcpkg on the command-line, and for IDEs it can be included as directed below:
 
@@ -99,7 +99,12 @@ To make Visual Studio compatible with Titan and CUDA, you may need to make the f
 
 If this fails, change env.VCPKG_DIR to the actual path to the vcpkg directory. 
 
-2. If you are unable to get Visual Studio 2017 to work, use Visual Studio 2015, but manually copy the Titan.dll dynamic library from the vcpkg/installed directory into your project directory. Then you should be able to include the headers found in the vcpkg/installed directory and link to the library file. 
+2. To work with CUDA, you may need to:
+
+Open C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v9.2\include\crt\host_config.h
+Find the line  #if _MSC_VER < 1600 || _MSC_VER > 1913 and replace it with just  #if _MSC_VER < 1600
+
+3. If you are unable to get Visual Studio 2017 to work, use Visual Studio 2015, but manually copy the Titan.dll dynamic library from the vcpkg/installed directory into your project directory. Then you should be able to include the headers found in the vcpkg/installed directory and link to the library file. 
 
 ### Using Microsoft Visual Studio 2015 with Titan
 

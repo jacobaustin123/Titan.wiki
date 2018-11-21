@@ -114,12 +114,10 @@ To install and use Microsoft Visual Studio Community 2015 with Titan, download V
 
 To install and use Microsoft Visual Studio Community 2017 with Titan, download Microsoft Visual Studio Community 2017 from Microsoft [(link)](https://visualstudio.microsoft.com/downloads/) and follow the installer instructions to install the Visual C++ compiler and v140 toolkit. You do not need to install the Visual Studio IDE or any other tools (only Visual C++ tools), although you may want to install the IDE if you prefer to develop in Visual Studio over CLion.
 
-_Once Visual Studio 2017 is installed, you will have to make a few changes to let it interface with CUDA._ You will need to 
+_Once Visual Studio 2017 is installed, you will have to make a few changes to let it interface with CUDA._ For some reason, CUDA is made incompatible with newer versions of Visual Studio, but disabling this has no adverse effects. To do this, you may need to 
 
 * Open C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v9.2\include\crt\host_config.h
 * Find the line ```#if _MSC_VER < 1600 || _MSC_VER > 1913``` and replace it with just  ```#if _MSC_VER < 1600```
-
-For some reason, CUDA is made incompatible with newer versions of Visual Studio, but disabling this has no adverse effects.
 
 ### Using CLion with Titan
 

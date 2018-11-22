@@ -59,7 +59,7 @@ Linux installation is very similar to Windows. Download vcpkg, clone the library
 ./vcpkg install titan
 ```
 
-which will handle all of the dependencies for you. At the moment, due to an issue with CUDA and CMake, you will need to include the line 
+which will handle all of the dependencies for you. If vcpkg fails to find CUDA, try running ```export CUDA_PATH=/usr/local/cuda```, or whatever the path is to your CUDA installation. You can copy that line into your .bashrc file to avoid having to run it every time. At the moment, due to an issue with CUDA and CMake, you will need to include the line 
 
 ```cmake
 project(myproject LANGUAGES CXX CUDA)

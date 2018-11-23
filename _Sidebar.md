@@ -1,6 +1,6 @@
 
 
-* [**Home**](https://github.com/ja3067/Home/wiki)
+* [**Home**](https://github.com/ja3067/Titan/wiki)
 * **Quickstart** 
     * [**Requirements**](https://github.com/ja3067/Titan/wiki/Requirements)
     * [**Set Up**](https://github.com/ja3067/Titan/wiki/Set-Up)

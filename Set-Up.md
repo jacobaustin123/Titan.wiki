@@ -47,7 +47,7 @@ Inside the newly downloaded Titan directory, navigate to Titan/vcpkg and copy th
 
 ```
 cd Titan/vcpkg
-xcopy titan C:/vcpkg/ports/titan
+Xcopy titan C:/vcpkg/ports/titan
 ```
 
 Then in the vcpkg installation folder, run
@@ -61,6 +61,14 @@ This will download and install all the necessary dependencies into the vcpkg ins
 ## Linux Quick Installation:
 
 Linux installation is very similar to Windows. 
+
+### 1. Install the NVIDIA CUDA Toolkit
+
+Download the NVIDIA CUDA Toolkit from this [link](https://developer.nvidia.com/cuda-downloads) and follow the quick install instructions. If the installation fails, try again using the advanced installation tab after unchecking Visual Studio Integration. This is a known CUDA big caused by incompatibilities with some Visual Studio versions.
+
+### 2. Install vcpkg
+
+We will be using the vcpkg utility to handle dependencies for this project. The library optionally supports graphics rendering of the mass spring simulation using OpenGL, with utilities provided by the GLM, GLEW, and GLFW libraries. These libraries can be installed in any fashion, but the Microsoft vcpkg package manager provides a convenient method. To use vcpkg,
 
 1. Go to the vcpkg [GitHub](https://github.com/Microsoft/vcpkg) and clone the repository into your user account (ideally in /Users/.../Documents or /Users/.../Downloads) using the following:
 

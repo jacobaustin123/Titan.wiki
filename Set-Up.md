@@ -33,6 +33,50 @@ cd vcpkg
 ./vcpkg integrate install
 ```
 
+The last command will output a path to the vcpkg cmake file which you will need to include in future projects to use the Titan library. Save this output, for example: "-DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake"
+
+### 3. Download and Install Titan
+
+To install the library using vcpkg, clone the github repository to a folder on your computer using
+
+```
+git clone https://github.com/ja3067/Titan.git
+```
+
+Inside the newly downloaded Titan directory, navigate to Titan/vcpkg and copy the "titan" directory there to the ports folder in the vcpkg installation folder from step 2. For example, if vcpkg was installed in C:/vcpkg, run:
+
+```
+cd Titan/vcpkg
+xcopy titan C:/vcpkg/ports/titan
+```
+
+Then in the vcpkg installation folder, run
+
+```
+./vcpkg install --triplet x64-windows titan
+```
+
+This will download and install all the necessary dependencies into the vcpkg install folder. Everything is now installed, and you can use it to build a sample project. See the [next](https://github.com/ja3067/Titan/wiki/Creating-a-New-Project) page for instructions on using the library with your projects. Note that the vcpkg output you saved earlier will need to be passed to any CMake project you use the library with.
+
+## Linux Quick Installation:
+
+Linux installation is very similar to Windows. 
+
+1. Go to the vcpkg [GitHub](https://github.com/Microsoft/vcpkg) and clone the repository into your user account (ideally in /Users/.../Documents or /Users/.../Downloads) using the following:
+
+``` 
+cd ~/Documents
+git clone https://github.com/Microsoft/vcpkg.git
+```
+
+2. Follow the installation/setup instructions provided in the GitHub (reproduced here) to build vcpkg
+
+```
+cd vcpkg
+./bootstrap-vcpkg.sh
+./vcpkg integrate install
+```
+
 The last command will output a path to the vcpkg cmake file which you will need to include in future projects to use the Titan library. Save this output, for example: "-DCMAKE_TOOLCHAIN_FILE=/Users/username/Documents/vcpkg/scripts/buildsystems/vcpkg.cmake"
 
 ### 3. Download and Install Titan
@@ -43,17 +87,14 @@ To install the library using vcpkg, clone the github repository to a folder on y
 git clone https://github.com/ja3067/Titan.git
 ```
 
-Inside the newly downloaded Titan directory, navigate to Titan/vcpkg and copy the "titan" directory there to the ports folder in the vcpkg installation folder from step 2. Then in the vcpkg installation folder, run
+Inside the newly downloaded Titan directory, navigate to Titan/vcpkg and copy the "titan" directory there to the ports folder in the vcpkg installation folder from step 2. For example, if vcpkg was installed in C:/vcpkg, run:
 
 ```
-./vcpkg install --triplet x64-windows titan
+cd Titan/vcpkg
+cp -r titan ~/Documents/vcpkg/ports/
 ```
 
-This will download and install all the necessary dependencies into the vcpkg install folder. Everything is now installed, and you can use it to build a sample project. See the [next](https://github.com/ja3067/Titan/wiki/Creating-a-New-Project) page for instructions on using the library with your projects. Note that the vcpkg output you saved earlier will need to be passed to any CMake project you use the library with.
-
-## Linux Quick Installation:
-
-Linux installation is very similar to Windows. Download vcpkg, clone the library, copy the vcpkg/titan folder to vcpkg/ports in your vcpkg installation and then run
+Then in the vcpkg installation folder, run
 
 ```
 ./vcpkg install titan

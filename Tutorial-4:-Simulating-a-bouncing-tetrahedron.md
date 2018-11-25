@@ -68,8 +68,8 @@ The spring properties and simulation time resolution can be changed by adding th
 ```c++
 //Set Properties
 sim.defaultRestLength(); //Set the springs' rest length to the initial distance between masses
-sim.setSpringConstant(10000); // Spring constant [N/m]
-sim.setDeltaT(0.0001); //Simulation Time resolution [s]
+sim.setAllSpringConstantValues(10000); // Spring constant [N/m]
+sim.setAllDeltaTValues(0.0001); //Simulation Time resolution [s]
 ```
 
 **5. Create a ground contact to simulate the ground plane**
@@ -80,7 +80,7 @@ Said ground plane can be defined by adding the following line of code:
 
 ```c++
 //Create a ground contact
-sim.createPlane(Vec(0, 0, 1);
+sim.createPlane(Vec(0, 0, 1));
 ```
 
 Note: Unlike constraint elements, which need to be defined and associated to masses, contacts only need to be defined in order to work.

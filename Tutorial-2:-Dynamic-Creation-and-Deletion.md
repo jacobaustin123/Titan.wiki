@@ -54,6 +54,8 @@ The full program now looks like this:
 
 int main() {
     Simulation sim; // create the basic simulation object.
+    sim.setViewport(Vec(20, 20, 10), Vec(0, 0, 5), Vec(0, 0, 1)); // set the viewport to see the cubes
+
     sim.createLattice(Vec(0, 0, 20), Vec(5, 5, 5), 5, 5, 5);
     sim.createPlane(Vec(0, 0, 1), 0);
 

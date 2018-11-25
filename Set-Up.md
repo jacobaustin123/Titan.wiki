@@ -47,7 +47,7 @@ Inside the newly downloaded Titan directory, navigate to Titan/vcpkg and copy th
 
 ```
 cd Titan/vcpkg
-Xcopy titan C:/vcpkg/ports/titan
+cp -r titan C:/vcpkg/ports/titan
 ```
 
 Then in the vcpkg installation folder, run

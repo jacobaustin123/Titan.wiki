@@ -135,6 +135,7 @@ The same thing can be achieved more or less with the built in sim.createCube(con
 #include <Titan/sim.h>
 
 int main() {
+    Simulation sim;
     sim.createCube(Vec(0, 0, 10), 2);
     sim.createPlane(Vec(0, 0, 1), 0);
     sim.setBreakpoint(10.0);

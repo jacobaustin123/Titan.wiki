@@ -32,7 +32,7 @@ l1 -> masses[10] -> setDrag(100); // add drag to the mass with drag coefficient 
 Then we can start the simulation as usual. During the run, as an example of the container utilities, we will fetch (get) the latest information from the GPU, modify it, and push it back.
 
 ```C++
-sim.start();
+    sim.start();
 
     while (sim.time() < 10.0) {
         sim.pause(sim.time() + 1.0);
@@ -59,6 +59,8 @@ The full program now looks like this:
 #include <Titan/sim.h>
 int main() {
     Simulation sim; // create the basic simulation object.
+    sim.setViewport(Vec(20, 20, 10), Vec(0, 0, 10), Vec(0, 0, 1)); // move the viewport so you can see the cubes
+
     Lattice * l1 = sim.createLattice(Vec(0, 0, 20), Vec(5, 5, 5), 5, 5, 5);
     sim.createPlane(Vec(0, 0, 1), 0);
 

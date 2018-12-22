@@ -28,3 +28,9 @@
         * [**Tutorial 2: Dynamic Creation and Deletion**](https://github.com/ja3067/Titan/wiki/Tutorial-2:-Dynamic-Creation-and-Deletion)
         * [**Tutorial 3: Constraints**](https://github.com/ja3067/Titan/wiki/Tutorial-3:-Constraints)
         * [**Tutorial 4: Simulating a bouncing tetrahedron**](https://github.com/ja3067/Titan/wiki/Tutorial-4:-Simulating-a-bouncing-tetrahedron)
+    * **Python**
+        * [**Tutorial 1: Creating a Bouncing Cube**]()
+        * [**Tutorial 2: Dynamic Creation and Deletion**]()
+
+
+

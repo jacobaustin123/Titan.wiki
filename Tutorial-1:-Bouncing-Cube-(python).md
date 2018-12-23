@@ -66,7 +66,6 @@ The simulation runs asynchronously, so the user can continue to run commands whi
     runtime = 10.0
     sim.setBreakpoint(runtime)
     sim.start()
-}
 ```
 
 ### The finished program:

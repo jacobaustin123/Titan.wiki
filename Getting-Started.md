@@ -12,7 +12,7 @@ Once one or more masses have been created and the simulation environment has bee
 Springs connect pairs of masses together and apply simple Hooke's law forces. These forces are applied in parallel on the GPU, achieving a substantial performance improvement over a CPU based system.
 
 ### **Containers** 
-Masses and springs may belong to Containers which enable efficient and convenient transfers of information to and from the GPU. Once a mass or spring as been creating, it can be added to a container of related objects. Then this container can be push to or pulled from the GPU as a single unit, avoiding expensive copies and tedious boilerplate code.
+Masses and springs may belong to Containers which enable efficient and convenient transfers of information to and from the GPU. Once a mass or spring has been created, it can be added to a container of related objects. This container can the be pushed to or pulled from the GPU as a single unit, avoiding expensive copies and tedious boilerplate code.
 
 ### **Forces** 
 
@@ -42,7 +42,7 @@ Masses can also be marked as "fixed", meaning that they cannot move, and drag ca
 
 ## Dynamic Simulations 
 
-The Titan simulation environment is asynchronous and dynamic. The user can make arbitrary modifications to the simulation during the run, and these will be immediately reflected in the simulation. The user can:
+The Titan simulation environment is asynchronous and dynamic. The user can make arbitrary modifications to the simulation on the run, and these will be immediately reflected in the simulation. The user can:
 
 * Fetch values from the GPU using sim.get(...)
 * Push values to the GPU using sim.set(...)

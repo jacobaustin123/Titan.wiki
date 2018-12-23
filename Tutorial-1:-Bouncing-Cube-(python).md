@@ -10,7 +10,7 @@ In order to be able to import the pythonTitan module it must be located somewher
 Once you make sure the module can be imported go ahead and begin writing your python script by importing the necessary modules.
 
 ```python
-import Titan 
+import titan 
 import numpy as np
 ```
 
@@ -20,7 +20,7 @@ import numpy as np
 We create the cube by adding individual masses. They are positioned at the corners of a cube spanning [0, 1] x [0, 1] x [0, 1].
 
 ```python
-    sim =  Titan.Sim() # create the basic simulation object.
+    sim =  titan.Sim() # create the basic simulation object.
     m1 = sim.createMass(np.array([0,0,1]))
     m2 = sim.createMass(np.array([1,0,1]))
     m3 = sim.createMass(np.array([1,1,1]))
@@ -73,10 +73,10 @@ The simulation runs asynchronously, so the user can continue to run commands whi
 The full program now looks like this:
 
 ```python
-import Titan 
+import titan 
 import numpy as np
 
-sim =  Titan.Sim() # create the basic simulation object.
+sim =  titan.Sim() # create the basic simulation object.
     m1 = sim.createMass(np.array([0,0,1]))
     m2 = sim.createMass(np.array([1,0,1]))
     m3 = sim.createMass(np.array([1,1,1]))

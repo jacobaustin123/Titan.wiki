@@ -3,7 +3,7 @@
 ## **Introduction** 
 A python wrapped version of Titan is available for those who want a more intutive user experience without sacrificing the speed improvements and core functionality of Titan C++. 
 
-The python version of Titan works by wrapping the C++ core and functions in PyBind11 binding functions that can be imported and called using standard Python. 
+The python version of Titan, or pythonTitan, works by wrapping the C++ core and functions in PyBind11 binding functions that can be imported and called using standard Python. 
 
 ## **Functionality**
 

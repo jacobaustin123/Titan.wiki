@@ -11,7 +11,7 @@ Titan's Python build mirrors most of the C++ version's functionality through bin
 
 While seamless transition from writing Titan C++ to python code is one of the main goals pythonTitan, some functions may employ slightly different syntax for either practical or unavoidable reasons. Please review the python syntax section for more information about particular cases.
 
-The embedded graphics rendering functionality of C++ Titan is currently unavailable in pythonTitan. Research is ongoing on how to efficiently enable it across platforms. The user may still use an external graphics library to render the simulation's data. 
+The embedded graphics rendering functionality of C++ Titan is currently unavailable in pythonTitan. Research is ongoing on how to efficiently enable it across languages. The user may still use an external graphics library to render the simulation's data. 
 
 ## **Performance**
 

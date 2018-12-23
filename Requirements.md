@@ -26,5 +26,5 @@ Titan is written in C++ and is compatible with several programming environments.
 * gcc compiler (included)
 * [Nvidia CUDA Toolkit](https://developer.nvidia.com/cuda-downloads)  
 * [Git](https://git-scm.com/downloads)
-* [vcpkg](https://github.com/Microsoft/vcpkg) for installing dependencies).
+* [vcpkg](https://github.com/Microsoft/vcpkg) for installing dependencies
 

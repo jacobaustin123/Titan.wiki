@@ -43,6 +43,7 @@ To download and compile Titan's python module start by dowloading the github rep
 
 ```
 git clone https://github.com/ja3067/Titan.git
+git clone -b pythonTitan https://github.com/ja3067/Titan.git
 ```
 
 Inside the newly downloaded Titan directory, navigate to Titan/python_module and copy the "titan.lib" module file to your preferred lib directory. Any location where python can find and import the module will work. You may also copy the module file to your project's root directory, as this will ensure that python can import the module iregardless of the computer your project is ran on (as long as said computer has the dependencies installed).

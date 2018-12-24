@@ -119,7 +119,7 @@ Everything is now installed, and you can use it to build a sample project. See t
 
 # Troubleshooting and Uninstallation
 
-###Vcpkg known issues
+### Vcpkg known issues
 
 If vcpkg fails to find CUDA, try running ```export CUDA_PATH=/usr/local/cuda```, or whatever the path is to your CUDA installation. You can copy that line into your .bashrc file to avoid having to run it every time. At the moment, due to an issue with CUDA and CMake, you will need to include the line 
 

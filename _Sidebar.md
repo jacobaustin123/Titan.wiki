@@ -4,7 +4,7 @@
 * **Quickstart** 
     * [**Requirements**](https://github.com/ja3067/Titan/wiki/Requirements)
     * [**Set Up (C++)**](https://github.com/ja3067/Titan/wiki/Set-Up)
-    * [**Set Up (Python)**](https://github.com/ja3067/Titan/wiki/Set-up-python)
+    * [**Set Up (Python)**](https://github.com/ja3067/Titan/wiki/Set-up-%5Bpython%5D/_edit)
     * [**Creating A New Project**](https://github.com/ja3067/Titan/wiki/Creating-a-New-Project)
     * [**Python Build**](https://github.com/ja3067/Titan/wiki/Python-Build)
 * **About the Titan Library**

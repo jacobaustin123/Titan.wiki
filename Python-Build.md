@@ -1,5 +1,3 @@
-# **Python Build**
-
 ## **Introduction** 
 A python wrapped version of Titan is available for those who want a more intutive user experience without sacrificing the speed improvements and core functionality of Titan C++. 
 

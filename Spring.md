@@ -2,7 +2,7 @@
 Springs connect masses together and exert forces on them according to Hooke's Law:
 
 ```
-F = -k * (delta_x) ^ 2 
+F = -k * delta_x
 ```
 ## Properties
 ``` c++

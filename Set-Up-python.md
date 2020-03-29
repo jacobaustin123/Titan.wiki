@@ -42,7 +42,7 @@ This will install all the necessary dependencies.
 To download and compile Titan's python module start by dowloading the github repository to a folder on your computer using
 
 ```
-git clone -b pythonTitan https://github.com/ja3067/Titan.git
+git clone -b pythonTitan https://github.com/jacobaustin123/Titan.git
 ```
 
 Inside the newly downloaded Titan directory, navigate to Titan/python_module and copy the "titan.lib" module file to your preferred lib directory. Any location where python can find and import the module will work. You may also copy the module file to your project's root directory, as this will ensure that python can import the module iregardless of the computer your project is ran on (as long as said computer has the dependencies installed).
@@ -59,7 +59,7 @@ make
 After the compilation is finished the build directory will contain Titan's build files. Among this you will find the "titan.lib" file which can be imported using python. You may move this module to your preferred python include directory or your project's root and import it using python's import command.
 
 
- Everything is now installed, and you can use it to build a sample project. See the [next](https://github.com/ja3067/Titan/wiki/Tutorial-1:-Bouncing-Cube-(python)) page for a quick example on how to get started using the python module.
+ Everything is now installed, and you can use it to build a sample project. See the [next](https://github.com/jacobaustin123/Titan/wiki/Tutorial-1:-Bouncing-Cube-(python)) page for a quick example on how to get started using the python module.
 
 ## Linux Quick Installation:
 
@@ -100,7 +100,7 @@ Now install the necessary dependencies using:
 To install the library using vcpkg, clone the github repository to a folder on your computer using
 
 ```
-git clone -b pythonTitan https://github.com/ja3067/Titan.git
+git clone -b pythonTitan https://github.com/jacobaustin123/Titan.git
 ```
 Inside the newly downloaded Titan directory, navigate to Titan/python_module and copy the "titan.lib" module file to your preferred lib directory. Any location where python can find and import the module will work. You may also copy the module file to your project's root directory, as this will ensure that python can import the module iregardless of the computer your project is ran on (as long as said computer has the dependencies installed).
 
@@ -115,7 +115,7 @@ make
 ```
 After the compilation is finished the build directory will contain Titan's build files. Among this you will find the "titan.lib" file which can be imported using python. You may move this module to your preferred python include directory or your project's root and import it using python's import command.
 
-Everything is now installed, and you can use it to build a sample project. See the [next](https://github.com/ja3067/Titan/wiki/Tutorial-1:-Bouncing-Cube-(python)) page for a quick example on how to get started using the python module.
+Everything is now installed, and you can use it to build a sample project. See the [next](https://github.com/jacobaustin123/Titan/wiki/Tutorial-1:-Bouncing-Cube-(python)) page for a quick example on how to get started using the python module.
 
 # Troubleshooting and Uninstallation
 

@@ -40,7 +40,7 @@ The last command will output a path to the vcpkg cmake file which you will need 
 To install the library using vcpkg, clone the github repository to a folder on your computer using
 
 ```
-git clone https://github.com/ja3067/Titan.git
+git clone https://github.com/jacobaustin123/Titan.git
 ```
 
 Inside the newly downloaded Titan directory, navigate to Titan/vcpkg and copy the "titan" directory there to the ports folder in the vcpkg installation folder from step 2. For example, if vcpkg was installed in C:/vcpkg, run:
@@ -56,7 +56,7 @@ Then in the vcpkg installation folder, run
 ./vcpkg install --triplet x64-windows titan
 ```
 
-This will download and install all the necessary dependencies into the vcpkg install folder. Everything is now installed, and you can use it to build a sample project. See the [next](https://github.com/ja3067/Titan/wiki/Creating-a-New-Project) page for instructions on using the library with your projects. Note that the vcpkg output you saved earlier will need to be passed to any CMake project you use the library with.
+This will download and install all the necessary dependencies into the vcpkg install folder. Everything is now installed, and you can use it to build a sample project. See the [next](https://github.com/jacobaustin123/Titan/wiki/Creating-a-New-Project) page for instructions on using the library with your projects. Note that the vcpkg output you saved earlier will need to be passed to any CMake project you use the library with.
 
 ## Linux Quick Installation:
 
@@ -92,7 +92,7 @@ The last command will output a path to the vcpkg cmake file which you will need 
 To install the library using vcpkg, clone the github repository to a folder on your computer using
 
 ```
-git clone https://github.com/ja3067/Titan.git
+git clone https://github.com/jacobaustin123/Titan.git
 ```
 
 Inside the newly downloaded Titan directory, navigate to Titan/vcpkg and copy the "titan" directory there to the ports folder in the vcpkg installation folder from step 2. For example, if vcpkg was installed in C:/vcpkg, run:

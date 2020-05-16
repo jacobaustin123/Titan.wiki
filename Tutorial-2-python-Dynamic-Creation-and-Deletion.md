@@ -7,7 +7,7 @@ In this tutorial, we will create and delete cubes dynamically throughout the run
 See the first tutorial for the full project setup. As before, include the Titan simulation header to access the library methods.
 
 ```python
-import Titan 
+import titan 
 import numpy as np
 import math
 ```
@@ -17,7 +17,7 @@ import math
 We will start the simulation with a single lattice bouncing on a flat plane. This is essentially the outcome of the previous tutorial. In the main function, we create a Simulation object, and add the plane and lattice.
 
 ```python
-Simulation sim # create the basic simulation object.
+titan.Simulation sim # create the basic simulation object.
 sim.createLattice(np.array([0,0,20]), np.array([0,0,20]), 5, 5, 5)
 sim.createPlane(np.array([0,0,1]), 0);
 ```
@@ -48,11 +48,11 @@ This program is easy to write, but runs a rather complicated simulation. After s
 The full program now looks like this:
 
 ```python
-import Titan 
+import titan 
 import numpy as np
 import math
 
-Simulation sim # create the basic simulation object.
+titan.Simulation sim # create the basic simulation object.
 sim.createLattice(np.array([0,0,20]), np.array([0,0,20]), 5, 5, 5)
 sim.createPlane(np.array([0,0,1]), 0);
 

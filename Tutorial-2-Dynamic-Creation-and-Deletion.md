@@ -9,6 +9,8 @@ See the first tutorial for the full project setup. As before, include the Titan 
 ```C++
 #include <Titan/sim.h>
 #include <math.h>
+
+using namespace titan;
 ```
 
 ### Setting up the simulation
@@ -51,6 +53,8 @@ The full program now looks like this:
 ```C++
 #include <Titan/sim.h>
 #include <math.h>
+
+using namespace titan;
 
 int main() {
     Simulation sim; // create the basic simulation object.

@@ -34,6 +34,8 @@ Once you have found the properties of the tetrahedron you may begin to define th
 Creating the tetrahedron's masses will involve using Titan code for the first time, specifically the ```createMass()``` function. This function takes a Vector defining the mass' position as its input and defaults every other mass property (mass, velocity, acceleration,...). Create the tetrahedron's 4 vertex masses by adding the following lines of code: 
 
 ``` C++
+using namespace titan;
+
 // Create Masses 
 Mass * m1 = sim.createMass(Vec(L /2 , -R , 10));
 Mass * m2 = sim.createMass(Vec(-L/2, -R, 10));
@@ -57,7 +59,7 @@ Spring * s6 = sim.createSpring(m3, m4);
 
 **5. Set Mass and Spring Properties**
 
-After creating the masses and springs it is possible to set custom properties for each of them. This tutorial achieves a visually accurate bouncing tetrahedron motion by modifying the properties of the springs and leaving the masses default properties unmodified. Specifically, the user will employ the ```default RestLenght()``` and ```setSpringConstant()``` functions. 
+After creating the masses and springs it is possible to set custom properties for each of them. This tutorial achieves a visually accurate bouncing tetrahedron motion by modifying the properties of the springs and leaving the masses default properties unmodified. Specifically, the user will employ the ```defaultRestLength()``` and ```setSpringConstant()``` functions. 
 
 Titan uses the minimum ```DeltaT``` (mass property) found in the simulation to determine the simulation's time resolution. In this tutorial the minimum DeltaT is set by using the ```sim.setMassDeltaT``` function, which sets all of the masses' ```DeltaT```.  
 

@@ -1,6 +1,84 @@
 # Installation:
 
-Below are installation instructions for Windows and Linux. Troubleshooting details can be found below.
+Below are installation instructions for Windows and Linux. Troubleshooting details can be found below. The master branch includes `setup.sh` and `clean-build.sh` scripts which install dependencies and build the library. These should be an easy installation method for Ubuntu. Installation for Windows is slightly harder but still straightforward with Microsoft's `vcpkg`. 
+
+## Linux Quick Installation:
+
+TLDR (note this requires CUDA to be installed):
+
+```bash
+./setup.sh
+./clean-build.sh debug # (or release)
+```
+
+The `clean-build.sh` script can also take CMake flags as arguments. For example, to build tests, do 
+
+```bash
+./setup.sh
+./clean-build.sh debug --DTITAN_BUILD_TESTS=ON
+```
+
+If this doesn't work, try the following manual installation steps:
+
+### 1. Install the NVIDIA CUDA Toolkit
+
+Download the NVIDIA CUDA Toolkit from this [link](https://developer.nvidia.com/cuda-downloads) and follow the quick install instructions. If the installation fails, try again using the advanced installation tab after unchecking Visual Studio Integration. This is a known CUDA big caused by incompatibilities with some Visual Studio versions.
+
+### 2. Install vcpkg
+
+We will be using the vcpkg utility to handle dependencies for this project. The library optionally supports graphics rendering of the mass spring simulation using OpenGL, with utilities provided by the GLM, GLEW, and GLFW libraries. These libraries can be installed in any fashion, but the Microsoft vcpkg package manager provides a convenient method. To use vcpkg,
+
+1. Go to the vcpkg [GitHub](https://github.com/Microsoft/vcpkg) and clone the repository into your user account (ideally in /home/username/Documents or /home/username/Downloads) using the following:
+
+``` 
+cd ~/Documents
+git clone https://github.com/Microsoft/vcpkg.git
+```
+
+2. Follow the installation/setup instructions provided in the GitHub (reproduced here) to build vcpkg
+
+```
+cd vcpkg
+./bootstrap-vcpkg.sh
+./vcpkg integrate install
+```
+
+The last command will output a path to the vcpkg cmake file which you will need to include in future projects to use the Titan library. Save this output, for example: "-DCMAKE_TOOLCHAIN_FILE=/home/username/Documents/vcpkg/scripts/buildsystems/vcpkg.cmake"
+
+### 3. Download and Install Titan
+
+To install the library using vcpkg, clone the github repository to a folder on your computer using
+
+```
+git clone https://github.com/jacobaustin123/Titan.git
+```
+
+Inside the newly downloaded Titan directory, navigate to Titan/vcpkg and copy the "titan" directory there to the ports folder in the vcpkg installation folder from step 2. For example, if vcpkg was installed in C:/vcpkg, run:
+
+```
+cd Titan/vcpkg
+cp -r titan ~/Documents/vcpkg/ports/
+```
+
+Then in the vcpkg installation folder, run
+
+```
+./vcpkg install titan --head
+```
+
+which will handle all of the dependencies for you. If vcpkg fails to find CUDA, try running ```export CUDA_PATH=/usr/local/cuda```, or whatever the path is to your CUDA installation. You can copy that line into your .bashrc file to avoid having to run it every time. At the moment, due to an issue with CUDA and CMake, you will need to include the line 
+
+```cmake
+project(myproject LANGUAGES CXX CUDA)
+```
+
+at the beginning of whatever project uses the Titan library, with the myproject variable replaced by the name of your project. This is because certain environment variables which are needed by the library are not being set properly. In some cases, if CMake cannot find CUDA, you will need to manually set
+
+```cmake
+set(CMAKE_CUDA_COMPILER /usr/local/cuda/bin/nvcc)
+```
+or whatever the path to the CUDA nvcc compiler is.
+
 
 ## Windows Quick Installation:
 
@@ -53,73 +131,11 @@ cp -r titan C:/vcpkg/ports/titan
 Then in the vcpkg installation folder, run
 
 ```
-./vcpkg install --triplet x64-windows titan
+./vcpkg install --triplet x64-windows titan --head
 ```
 
 This will download and install all the necessary dependencies into the vcpkg install folder. Everything is now installed, and you can use it to build a sample project. See the [next](https://github.com/jacobaustin123/Titan/wiki/Creating-a-New-Project) page for instructions on using the library with your projects. Note that the vcpkg output you saved earlier will need to be passed to any CMake project you use the library with.
 
-## Linux Quick Installation:
-
-Linux installation is very similar to Windows. 
-
-### 1. Install the NVIDIA CUDA Toolkit
-
-Download the NVIDIA CUDA Toolkit from this [link](https://developer.nvidia.com/cuda-downloads) and follow the quick install instructions. If the installation fails, try again using the advanced installation tab after unchecking Visual Studio Integration. This is a known CUDA big caused by incompatibilities with some Visual Studio versions.
-
-### 2. Install vcpkg
-
-We will be using the vcpkg utility to handle dependencies for this project. The library optionally supports graphics rendering of the mass spring simulation using OpenGL, with utilities provided by the GLM, GLEW, and GLFW libraries. These libraries can be installed in any fashion, but the Microsoft vcpkg package manager provides a convenient method. To use vcpkg,
-
-1. Go to the vcpkg [GitHub](https://github.com/Microsoft/vcpkg) and clone the repository into your user account (ideally in /Users/.../Documents or /Users/.../Downloads) using the following:
-
-``` 
-cd ~/Documents
-git clone https://github.com/Microsoft/vcpkg.git
-```
-
-2. Follow the installation/setup instructions provided in the GitHub (reproduced here) to build vcpkg
-
-```
-cd vcpkg
-./bootstrap-vcpkg.sh
-./vcpkg integrate install
-```
-
-The last command will output a path to the vcpkg cmake file which you will need to include in future projects to use the Titan library. Save this output, for example: "-DCMAKE_TOOLCHAIN_FILE=/Users/username/Documents/vcpkg/scripts/buildsystems/vcpkg.cmake"
-
-### 3. Download and Install Titan
-
-To install the library using vcpkg, clone the github repository to a folder on your computer using
-
-```
-git clone https://github.com/jacobaustin123/Titan.git
-```
-
-Inside the newly downloaded Titan directory, navigate to Titan/vcpkg and copy the "titan" directory there to the ports folder in the vcpkg installation folder from step 2. For example, if vcpkg was installed in C:/vcpkg, run:
-
-```
-cd Titan/vcpkg
-cp -r titan ~/Documents/vcpkg/ports/
-```
-
-Then in the vcpkg installation folder, run
-
-```
-./vcpkg install titan
-```
-
-which will handle all of the dependencies for you. If vcpkg fails to find CUDA, try running ```export CUDA_PATH=/usr/local/cuda```, or whatever the path is to your CUDA installation. You can copy that line into your .bashrc file to avoid having to run it every time. At the moment, due to an issue with CUDA and CMake, you will need to include the line 
-
-```cmake
-project(myproject LANGUAGES CXX CUDA)
-```
-
-at the beginning of whatever project uses the Titan library, with the myproject variable replaced by the name of your project. This is because certain environment variables which are needed by the library are not being set properly. In some cases, if CMake cannot find CUDA, you will need to manually set
-
-```cmake
-set(CMAKE_CUDA_COMPILER /usr/local/cuda/bin/nvcc)
-```
-or whatever the path to the CUDA nvcc compiler is.
 
 # Troubleshooting and Uninstallation
 

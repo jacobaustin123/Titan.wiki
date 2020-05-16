@@ -4,7 +4,7 @@ In this tutorial, we will apply constraints to various objects and leverage the 
 
 ### Setup
 
-See the first tutorial for the full project setup. As before, include the Loch simulation header to access the library methods.
+See the first tutorial for the full project setup. As before, include the Titan simulation header to access the library methods.
 
 ```C++
 #include <Titan/sim.h>
@@ -15,6 +15,8 @@ See the first tutorial for the full project setup. As before, include the Loch s
 We will start the simulation with a single lattice bouncing on a flat plane. This is almost the same as the previous tutorials, except that we store the pointer to the lattice object for convenient access. The lattice is nothing more than a derived container subclass which supports all the same methods.
 
 ```C++
+using namespace titan;
+
 Simulation sim; // create the basic simulation object.
 Lattice * l1 = sim.createLattice(Vec(0, 0, 20), Vec(5, 5, 5), 5, 5, 5);
 sim.createPlane(Vec(0, 0, 1), 0);
@@ -57,6 +59,8 @@ The full program now looks like this:
 
 ```C++
 #include <Titan/sim.h>
+using namespace titan;
+
 int main() {
     Simulation sim; // create the basic simulation object.
     sim.setViewport(Vec(20, 20, 10), Vec(0, 0, 10), Vec(0, 0, 1)); // move the viewport so you can see the cubes

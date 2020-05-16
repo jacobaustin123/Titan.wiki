@@ -25,15 +25,19 @@ All of the library headers can be found in <Titan/sim.h>, which is exported to a
 
 To start:
 
-```C++
+```cpp
 #include <Titan/sim.h>
 ```
+
+and since everything in Titan is namespaced in `titan`, we can either refer to variables as `titan::Simulation` or simply include `using namespace titan;`.
 
 ### Setting up the cube
 
 We create the cube by adding individual masses. They are positioned at the corners of a cube spanning [0, 1] x [0, 1] x [0, 1].
 
-```C++
+```cpp
+using namespace titan;
+
 int main() {
     Simulation sim; // create the basic simulation object.
     Mass * m1 = sim.createMass(Vec(0, 0, 1));
@@ -48,7 +52,7 @@ int main() {
 
 Then we add springs connecting the masses at the corners.
 
-```C++
+```cpp
     Spring * s1 = sim.createSpring(m1, m2);
     Spring * s2 = sim.createSpring(m2, m3);
     Spring * s3 = sim.createSpring(m3, m4);
@@ -94,6 +98,8 @@ The full program now looks like this:
 ```C++
 #include <Titan/sim.h>
 
+using namespace titan;
+
 int main() {
     Simulation sim; // create the basic simulation object.
     Mass * m1 = sim.createMass(Vec(0, 0, 1));
@@ -133,6 +139,8 @@ The same thing can be achieved more or less with the built in sim.createCube(con
 
 ```C++
 #include <Titan/sim.h>
+
+using namespace titan;
 
 int main() {
     Simulation sim;

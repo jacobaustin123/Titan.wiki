@@ -110,10 +110,10 @@ sim =  titan.Sim() # create the basic simulation object.
 The same thing can be achieved more or less with the built in sim.createCube(const Vec & center, const Vec & sides) method, i.e.
 
 ```python
-import Titan 
+import titan 
 import numpy as np
 
-sim =  Titan.Sim() # create the basic simulation object.
+sim =  titan.Sim() # create the basic simulation object.
 sim.createCube(np.array([0,0,1]),2)
 sim.createPlane(np.array([0,0,1]), 0) # our plane has a unit normal in the z-direction, with 0 offset.
 

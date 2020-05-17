@@ -18,6 +18,15 @@ The `clean-build.sh` script can also take CMake flags as arguments. For example,
 ./clean-build.sh debug --DTITAN_BUILD_TESTS=ON
 ```
 
+or to build with support for Verlet integration do
+
+```bash
+./setup.sh
+./clean-build.sh debug --DTITAN_BUILD_TESTS=ON -DVERLET=ON
+```
+
+Other options include `-DGRAPHICS`, `-DCONSTRAINTS`, `-DRK2`. See the CMakeFile for full documentation.
+
 If this doesn't work, try the following manual installation steps:
 
 ### 1. Install the NVIDIA CUDA Toolkit
